@@ -4,245 +4,322 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#0b0b0e">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
 <title>QUEST BOARD // 1/28 東京一日遊</title>
 <style>
 :root{
   color-scheme:dark;
-  --bg:#07070a;--panel:#0e0e14;--panel2:#13131b;--line:#2c2c3a;
-  --txt:#ececf1;--mut:#b3b6c2;
-  --y:#FCEE0A;--c:#5EF6FF;--m:#FF2A6D;--r:#FF5C57;--g:#39FF88;
-  --cut:14px;
-  --disp:"Orbitron","Rajdhani","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --bg:#0b0b0e;--red:#FF5C57;--cy:#5EF6FF;--yl:#FCEE0A;--dim:#7a3533;--line:#3a1b1a;
+  --txt:#f3dcdb;--mut:#c39b98;--panel:#120a0c;--panel2:#160c0e;
+  --y:#FCEE0A;--c:#5EF6FF;--m:#FF5C57;--r:#FF5C57;--g:#FCEE0A;
+  --disp:"Orbitron","Rajdhani","Bahnschrift","DIN Alternate","DIN Condensed","Roboto Condensed","Arial Narrow","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --hud:"Rajdhani","Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
 }
 *{box-sizing:border-box}
 html{
   -webkit-text-size-adjust:100%;scroll-behavior:auto;
   color-scheme:dark;min-height:100%;
-  background-color:#07070a;background-color:var(--bg,#07070a);
+  background-color:#0b0b0e;background-color:var(--bg,#0b0b0e);
 }
 body{
-  margin:0;min-height:100%;min-height:100vh;color:#ececf1;color:var(--txt,#ececf1);
-  background-color:#07070a;background-color:var(--bg,#07070a);
-  font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  margin:0;min-height:100%;min-height:100vh;
+  background-color:#0b0b0e;background-color:var(--bg,#0b0b0e);
+  color:#f3dcdb;color:var(--txt,#f3dcdb);
+  font:16px/1.7 var(--body);
   overflow-x:hidden;overflow-wrap:anywhere;
-  background-image:linear-gradient(rgba(94,246,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(94,246,255,.035) 1px,transparent 1px);
-  background-size:32px 32px;
 }
-a{color:var(--c);text-underline-offset:3px}
-a:hover{color:var(--y)}
-a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
-.wrap{max-width:980px;margin:0 auto;padding:0 14px}
-section{margin:34px 0}
-h1,h2,h3{font-family:var(--disp);letter-spacing:.03em;line-height:1.3;margin:0}
-h1{font-size:26px;color:var(--y);margin:10px 0 6px}
-h1 span{display:block;color:var(--txt,#ececf1);font-size:22px}
-h2{font-size:21px;color:var(--y);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h2 .k{color:var(--c);font-size:14px;display:block;letter-spacing:.12em}
-h3{font-size:17px;color:var(--c);margin:18px 0 8px}
+/* static HUD overlays (no animation): scanlines + red/cyan ambient glow */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:8;
+  background:radial-gradient(ellipse at 70% 15%,rgba(255,92,87,.09),transparent 60%),radial-gradient(ellipse at 8% 92%,rgba(94,246,255,.05),transparent 50%)}
+a{color:var(--cy);text-underline-offset:3px}
+a:hover{color:var(--yl)}
+a:focus-visible{outline:2px solid var(--yl);outline-offset:2px}
 p{margin:8px 0}
 .mut{color:var(--mut)}
 .small{font-size:15px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 14px}
 
-/* tags */
-.tag{display:inline-block;font:700 13px/1 var(--disp);letter-spacing:.08em;padding:6px 8px;border:1px solid var(--y);color:var(--y);margin:0 6px 6px 0;background:rgba(7,7,10,.8)}
-.tag.c{border-color:var(--c);color:var(--c)}
-.tag.m{border-color:var(--m);color:var(--m)}
-.tag.g{border-color:var(--g);color:var(--g)}
-.tag.r{border-color:var(--r);color:var(--r)}
-.tag.solid{background:var(--y);color:#07070a}
-.tag.gsolid{background:var(--g);color:#07070a;border-color:var(--g)}
-
-/* cut panels */
-.panel{
-  position:relative;background:var(--panel,#0e0e14);border:1px solid var(--bc,var(--line));padding:16px;
-  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+/* ===== top bar: logo + tabs + meta (JOURNAL / MAP / INVENTORY style) ===== */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 28px;padding:18px 14px 0;border-bottom:1px solid var(--dim);
+  background:linear-gradient(180deg,rgba(255,92,87,.06),transparent)}
+.logo{font:800 30px/1.1 var(--disp);letter-spacing:4px;color:var(--red);text-transform:uppercase;width:100%;margin:0}
+.meta{font:600 13px/1.6 var(--hud);letter-spacing:2px;color:var(--cy);width:100%}
+.tabs{order:3;display:flex;gap:18px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;flex-direction:column;align-items:flex-start;min-height:48px;padding:8px 0 6px;
+  font:700 14px/1.2 var(--hud);letter-spacing:2px;color:#b0605c;text-decoration:none;border-bottom:2px solid transparent}
+.tabs a small{font:400 12px/1.3 var(--body);letter-spacing:1px;color:#9a6a67;margin-top:2px}
+.tabs a:hover{color:var(--red)}
+.tabs a.act{color:var(--red);border-bottom-color:var(--red)}
+.tabs a.act small{color:var(--txt)}
+.tabs a:focus-visible{outline:2px solid var(--yl);outline-offset:-2px}
+@media (min-width:900px){
+  .top{flex-wrap:nowrap;padding:20px 32px 0}
+  .logo{width:auto;padding-bottom:10px}
+  .tabs{order:0;width:auto;margin:0}
+  .meta{width:auto;margin-left:auto;text-align:right;padding-bottom:12px}
+  .wrap{padding:24px 32px}
 }
-.panel::before,.panel::after{content:"";position:absolute;width:var(--cut);height:var(--cut);pointer-events:none;
-  background:linear-gradient(to bottom left,transparent calc(50% - 1px),var(--bc,var(--line)) calc(50% - 1px),var(--bc,var(--line)) calc(50% + 1px),transparent calc(50% + 1px))}
-.panel::before{top:0;right:0}
-.panel::after{bottom:0;left:0}
-.panel.y{--bc:var(--y)}.panel.c{--bc:var(--c)}.panel.m{--bc:var(--m)}.panel.g{--bc:var(--g)}
 
-/* buttons */
+/* ===== views ===== */
+html.js .view{display:none}
+html.js .view.act{display:block}
+
+/* ===== headings ===== */
+h1,h2,h3{margin:0;line-height:1.3}
+h1{font:800 26px/1.25 var(--disp);color:#fff;letter-spacing:2px;margin:12px 0 4px;text-shadow:0 0 12px rgba(255,92,87,.6)}
+h1 span{display:block;font:700 21px/1.4 var(--body);letter-spacing:1px;color:#fff;margin-top:2px}
+.sub{font:600 14px/1.5 var(--hud);letter-spacing:2px;color:var(--cy);margin:0 0 12px}
+h2{font:700 22px/1.35 var(--body);color:#fff;margin:6px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--dim);text-shadow:0 0 10px rgba(255,92,87,.45)}
+h2 .k{display:block;font:700 13px/1.4 var(--hud);letter-spacing:3px;color:var(--red);text-shadow:none;margin-bottom:2px}
+h3{font:700 14px/1.4 var(--hud);letter-spacing:2px;color:var(--red);margin:22px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--dim)}
+section{margin:0 0 34px}
+
+/* ===== tags (slanted chips) ===== */
+.tag{display:inline-block;font:700 12px/1.2 var(--hud);letter-spacing:2px;padding:4px 12px 4px 9px;margin:0 6px 6px 0;
+  color:var(--red);border:1px solid var(--red);background:rgba(255,92,87,.06);
+  clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.tag.c{color:var(--cy);border-color:var(--cy);background:rgba(94,246,255,.06)}
+.tag.y{color:var(--yl);border-color:var(--yl);background:rgba(252,238,10,.06)}
+.tag.m,.tag.r{color:var(--red);border-color:var(--red)}
+.tag.g{color:var(--yl);border-color:var(--yl);background:rgba(252,238,10,.06)}
+.tag.solid{background:var(--cy);border-color:var(--cy);color:#000}
+.tag.gsolid{background:var(--yl);border-color:var(--yl);color:#000}
+
+/* ===== cut panels (red frame, corner cuts, top accent bar) ===== */
+.panel{
+  position:relative;padding:18px 16px;border:1px solid var(--bc,var(--red));
+  background:
+    linear-gradient(to bottom left,transparent calc(50% - 1px),var(--bc,var(--red)) calc(50% - 1px),var(--bc,var(--red)) calc(50% + 1px),transparent calc(50% + 1px)) top right/22px 22px no-repeat,
+    linear-gradient(to top right,transparent calc(50% - 1px),var(--bc,var(--red)) calc(50% - 1px),var(--bc,var(--red)) calc(50% + 1px),transparent calc(50% + 1px)) bottom left/22px 22px no-repeat,
+    linear-gradient(135deg,rgba(255,92,87,.07),rgba(0,0,0,.25)),#120a0c;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
+}
+.panel::before{content:"";position:absolute;top:0;left:0;width:80px;height:3px;background:var(--bc,var(--red))}
+.panel.y{--bc:var(--yl)}
+.panel.c{--bc:var(--cy)}
+@media (min-width:900px){.panel{padding:24px 28px}}
+
+/* ===== buttons ===== */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:44px;padding:10px 16px;background:transparent;border:1px solid var(--c);color:var(--c);
-  font:700 15px/1.2 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;cursor:pointer;text-decoration:none;
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;
+  background:transparent;border:1px solid var(--red);color:var(--red);
+  font:700 15px/1.2 var(--hud);letter-spacing:2px;cursor:pointer;text-decoration:none;
+  clip-path:polygon(10px 0,100% 0,100% 70%,calc(100% - 10px) 100%,0 100%,0 30%);
   transition:background-color .15s,color .15s,border-color .15s;
 }
-.btn:hover{background:rgba(94,246,255,.14);color:var(--c)}
-.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--y)}
-.btn[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:#07070a}
-.btn[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 3px #07070a}
-.btn.y{border-color:var(--y);color:var(--y)}
+.btn:hover{background:rgba(255,92,87,.14);color:var(--red)}
+.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--cy)}
+.btn[aria-pressed="true"]{background:var(--yl);border-color:var(--yl);color:#000}
+.btn[aria-pressed="true"]:focus-visible{box-shadow:inset 0 0 0 3px #000}
+.btn.y{border-color:var(--yl);color:var(--yl)}
 .btn.y:hover{background:rgba(252,238,10,.14)}
-.btn.m{border-color:var(--m);color:var(--m)}
-.btn.m:hover{background:rgba(255,42,109,.14)}
-.btn.solid{background:var(--y);color:#07070a;border-color:var(--y)}
-.btn.solid:hover{background:#fff58a;color:#07070a}
+.btn.m{border-color:var(--red);color:var(--red)}
+.btn.solid{background:var(--yl);color:#000;border-color:var(--yl)}
+.btn.solid:hover{background:#fff58a;color:#000}
 
-/* header */
-.hd{padding-top:18px}
-.hud{display:flex;flex-wrap:wrap;margin-top:4px}
-.sub{font-family:var(--disp);color:var(--c);margin:0 0 10px;font-size:16px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
-.rules li{border-left:3px solid var(--c);padding:6px 10px;background:var(--panel,#0e0e14);font-size:15px}
+/* ===== briefing ===== */
+.brief{margin-bottom:22px}
+.hud{display:flex;flex-wrap:wrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.rules li{border:1px solid var(--line);border-left:2px solid var(--cy);padding:6px 10px;background:rgba(94,246,255,.03);font-size:15px}
+.rec{--bc:var(--yl)}
 .rec p{margin:6px 0}
-nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-nav.jump .btn{padding:8px 12px;font-size:15px}
+.rec b{color:#fff}
 
-/* cards */
+/* ===== journal: quest list + detail panel ===== */
+.jgrid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:900px){.jgrid{grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:start}.side .rules{grid-template-columns:1fr}.side h1{font-size:24px}}
+.list h3{display:flex;align-items:center;gap:10px;color:var(--cy);letter-spacing:3px;font-size:13px;margin:14px 0 8px;padding:0;border:0}
+.list h3::after{content:"";flex:1;height:1px;background:var(--dim)}
+.list h3:first-child{margin-top:0}
+a.q{display:flex;gap:12px;align-items:center;min-height:48px;padding:9px 12px;margin-bottom:6px;text-decoration:none;
+  border:1px solid transparent;color:var(--red);font:700 17px/1.35 var(--body);
+  clip-path:polygon(0 0,100% 0,100% 70%,calc(100% - 18px) 100%,0 100%);transition:background-color .15s}
+a.q:hover{background:rgba(255,92,87,.08);color:var(--red)}
+a.q:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--cy)}
+a.q.on{background:rgba(255,92,87,.16);border-color:var(--red);color:#fff}
+a.q .ic{width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--red);flex:none}
+a.q.on .ic{background:var(--yl);border-color:var(--yl)}
+a.q .ql{font:700 13px var(--hud);letter-spacing:1px;color:var(--cy);margin-right:4px}
+a.q small{margin-left:auto;font:600 12px/1.3 var(--hud);letter-spacing:1px;color:#b0706c;text-align:right;flex:none;max-width:42%}
+html.js #detail>h2{display:none}
+html.js details.quest[hidden]{display:none}
+
+/* ===== quest board cards ===== */
 .cards{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:960px){.cards{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1100px){.cards{grid-template-columns:repeat(4,1fr)}}
 .card{display:flex;flex-direction:column;gap:6px}
-.card h3{margin:2px 0 0;font-size:19px;color:var(--txt,#ececf1)}
+.card h3{margin:4px 0 0;padding:0;border:0;font:700 20px/1.35 var(--body);letter-spacing:0;color:#fff;text-shadow:0 0 10px rgba(255,92,87,.5)}
 .card .hl{margin:2px 0 6px}
 .kv{list-style:none;margin:0;padding:0;font-size:15px}
 .kv li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
-.kv li b{color:var(--mut);font-weight:400;flex:none}
-.kv li span{text-align:right}
+.kv li b{color:var(--cy);font-weight:400;flex:none}
+.kv li span{text-align:right;color:var(--yl)}
 .qvbox{margin-top:auto;padding-top:10px}
-.qvbox .lbl{font-size:14px;color:var(--mut);margin-bottom:6px;font-family:var(--disp);letter-spacing:.08em}
-.qv{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px}
-.qv .btn{padding:8px 6px;font-size:15px}
+.qvbox .lbl{font:700 13px var(--hud);letter-spacing:2px;color:var(--red);margin-bottom:6px}
+.qv{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px}
+.qv .btn{padding:8px 6px;font-size:15px;letter-spacing:1px}
 
-/* score */
+/* ===== score ===== */
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
 .weights{font-size:15px;color:var(--mut);margin:4px 0 12px}
 .slist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.srow{background:var(--panel,#0e0e14);border:1px solid var(--line);padding:10px 12px}
-.srow.top{border-color:var(--g)}
+.srow{background:rgba(255,92,87,.04);border:1px solid var(--line);border-left:2px solid var(--red);padding:10px 12px}
+.srow.top{border-color:var(--yl);background:rgba(252,238,10,.05)}
 .shead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.srank{font:700 14px var(--disp);color:var(--c);min-width:28px}
-.sname{font-weight:700;flex:1 1 auto}
-.sval{font:700 20px var(--disp);color:var(--y)}
-.srow.top .sval{color:var(--g)}
-.bar{height:10px;background:#1b1b25;margin:8px 0 6px;border:1px solid #2f2f3d}
-.bar i{display:block;height:100%;background:var(--c)}
-.srow.top .bar i{background:var(--g)}
+.srank{font:700 14px var(--hud);letter-spacing:1px;color:var(--cy);min-width:28px}
+.sname{font-weight:700;flex:1 1 auto;color:#fff}
+.sval{font:800 20px var(--disp);color:var(--yl)}
+.bar{height:5px;background:#2a1212;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:var(--red)}
+.srow.top .bar i{background:var(--yl)}
 .subs{font-size:14px;color:var(--mut)}
 
-/* table */
-.hint{display:block;text-align:center;font:700 14px var(--disp);color:var(--c);letter-spacing:.1em;margin:0 0 6px}
+/* ===== compare table ===== */
+.hint{display:block;text-align:center;font:700 13px var(--hud);color:var(--cy);letter-spacing:3px;margin:0 0 6px}
 @media (min-width:820px){.hint{display:none}}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:var(--panel,#0e0e14);max-width:100%}
-.tblwrap:focus-visible{outline:2px solid var(--y)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--dim);background:#120a0c;max-width:100%}
+.tblwrap:focus-visible{outline:2px solid var(--yl)}
 table.cmp{border-collapse:separate;border-spacing:0;min-width:760px;width:100%}
-.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:15px}
+.cmp th,.cmp td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:15px}
 .cmp td{border-left:1px solid var(--line)}
-.cmp thead th{background:#0b0b10;font-family:var(--disp);color:var(--y);position:sticky;top:0}
-.cmp thead th.a{color:var(--g)}
-.cmp th[scope="row"],.cmp thead th:first-child{position:sticky;left:0;z-index:2;background:#14141d;color:var(--c);min-width:108px;width:108px;border-right:1px solid var(--c)}
+.cmp thead th{background:#1a0d0f;font:700 14px var(--hud);letter-spacing:2px;color:var(--red);position:sticky;top:0}
+.cmp thead th.a{color:var(--yl)}
+.cmp th[scope="row"],.cmp thead th:first-child{position:sticky;left:0;z-index:2;background:#170b0d;color:var(--cy);font-weight:400;min-width:108px;width:108px;border-right:1px solid var(--dim)}
 .cmp thead th:first-child{z-index:3}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
 
-/* details quests */
-details.quest{margin:16px 0;padding:0}
-details.quest>summary{
-  list-style:none;cursor:pointer;min-height:56px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
-  transition:background-color .15s;
-}
+/* ===== quest detail panels ===== */
+details.quest{margin:0 0 18px;padding:0}
+details.quest>summary{list-style:none;cursor:pointer;padding:22px 16px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:0;transition:background-color .15s}
 details.quest>summary::-webkit-details-marker{display:none}
-details.quest>summary:hover{background:rgba(94,246,255,.06)}
-details.quest>summary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--y)}
-.sumt{font:700 19px/1.3 var(--disp);color:var(--txt,#ececf1);flex:1 1 100%}
-.arrow{font:700 14px var(--disp);color:var(--c);margin-left:auto}
+details.quest>summary:hover{background:rgba(255,92,87,.05)}
+details.quest>summary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--cy)}
+.sumt{flex:1 1 100%;font:700 24px/1.35 var(--body);color:#fff;margin:10px 0 2px;text-shadow:0 0 12px rgba(255,92,87,.6)}
+.arrow{font:700 13px var(--hud);letter-spacing:2px;color:var(--cy);margin-left:auto}
 details.quest .arrow::after{content:"▸ 展開"}
 details.quest[open] .arrow::after{content:"▾ 收合"}
-.qbody{padding:0 16px 18px}
-.prog{font:700 13px var(--disp);color:var(--g);letter-spacing:.06em}
-.g2{display:grid;grid-template-columns:1fr;gap:12px}
+html.js details.quest>summary{cursor:default}
+html.js details.quest>summary:hover{background:none}
+html.js details.quest .arrow{display:none}
+.prog{font:700 13px var(--hud);letter-spacing:3px;color:var(--red)}
+.qbody{padding:0 16px 22px}
+@media (min-width:900px){details.quest>summary{padding:26px 28px 10px}.qbody{padding:0 28px 26px}}
+.qbody>p{color:var(--txt)}
+.qbody>p b{color:#fff}
+.g2{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media (min-width:720px){.g2{grid-template-columns:1fr 1fr}}
-.box{background:var(--panel2,#13131b);border:1px solid var(--line);border-left:3px solid var(--bl,var(--c));padding:10px 12px}
-.box h4{margin:0 0 6px;font-size:16px;color:var(--bl,var(--c))}
+.box{background:rgba(255,92,87,.04);border:1px solid var(--line);border-left:2px solid var(--bl,var(--red));padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:16px;color:var(--bl,var(--red))}
 .box ul{margin:4px 0;padding-left:20px}
 .box li{margin:4px 0}
-.box.y{--bl:var(--y)}.box.m{--bl:var(--m)}.box.g{--bl:var(--g)}.box.r{--bl:var(--r)}
-.star{color:var(--y);font-weight:700}
-.tbc{display:inline-block;font-size:13px;font-weight:700;color:#07070a;background:var(--r);padding:1px 6px;margin:0 2px;vertical-align:1px}
+.box li::marker{color:var(--dim)}
+.box.y{--bl:var(--yl)}.box.g{--bl:var(--cy)}.box.m,.box.r{--bl:var(--red)}
+.box.y{background:rgba(252,238,10,.035)}
+.star{color:var(--yl);font-weight:700}
+.tbc{display:inline-block;font:700 12px/1.5 var(--body);color:#000;background:var(--yl);padding:0 6px;margin:0 2px;vertical-align:1px;white-space:nowrap}
 .pick{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
 @media (min-width:600px){.pick{grid-template-columns:1fr 1fr}}
 
-/* timeline */
-ul.tl{list-style:none;margin:6px 0 0;padding:0 0 0 4px;border-left:2px solid rgba(94,246,255,.4)}
-ul.tl li{margin:0;position:relative}
-ul.tl label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 8px 10px 12px;cursor:pointer;transition:background-color .15s}
-ul.tl label:hover{background:rgba(94,246,255,.06)}
-ul.tl label:focus-within{background:rgba(252,238,10,.08);outline:1px dashed var(--y)}
-.qchk{
-  -webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;
-  border:2px solid var(--c);background:#07070a;display:grid;place-content:center;cursor:pointer;
-  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%);
-  transition:background-color .15s,border-color .15s;
-}
-.qchk:checked{background:var(--g);border-color:var(--g)}
-.qchk:checked::after{content:"✓";color:#07070a;font-weight:900;font-size:16px;line-height:1}
-.qtxt .t{font:700 15px var(--disp);color:var(--y);margin-right:6px}
+/* ===== objectives (timeline checklist) ===== */
+ul.tl{list-style:none;margin:6px 0 0;padding:0}
+ul.tl li{margin:0}
+ul.tl label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 6px;cursor:pointer;border-bottom:1px solid rgba(58,27,26,.6);transition:background-color .15s}
+ul.tl label:hover{background:rgba(255,92,87,.06)}
+ul.tl label:focus-within{background:rgba(94,246,255,.06);outline:1px dashed var(--cy)}
+.qchk{-webkit-appearance:none;appearance:none;flex:none;width:18px;height:18px;margin:4px 0 0;
+  border:1px solid var(--red);background:#0b0b0e;display:grid;place-content:center;cursor:pointer;border-radius:0;
+  transition:background-color .15s,border-color .15s}
+.qchk:checked{background:var(--red);border-color:var(--red)}
+.qchk:checked::after{content:"✓";color:#000;font-weight:900;font-size:13px;line-height:1}
+.qtxt{color:var(--txt)}
+.qtxt .t{font:700 15px var(--hud);letter-spacing:1px;color:var(--yl);margin-right:8px}
 .qtxt small{display:block;color:var(--mut);font-size:15px}
-.qchk:checked+.qtxt{text-decoration:line-through;text-decoration-color:var(--g);text-decoration-thickness:2px;color:var(--mut)}
-.qchk:checked+.qtxt .t{color:var(--mut)}
-.tlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+.qchk:checked+.qtxt{text-decoration:line-through;color:#8a6664}
+.qchk:checked+.qtxt .t{color:#8a6664}
+.tlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
 
-/* D mini cards */
+/* ===== quest D mini entries ===== */
 .minis{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:760px){.minis{grid-template-columns:repeat(3,1fr)}}
-details.mini{background:var(--panel2,#13131b);border:1px solid var(--line);border-top:3px solid var(--c)}
-details.mini>summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 12px;font-weight:700;display:flex;align-items:center;gap:8px;transition:background-color .15s}
+details.mini{background:rgba(255,92,87,.04);border:1px solid var(--line);border-top:2px solid var(--cy)}
+details.mini>summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;transition:background-color .15s}
 details.mini>summary::-webkit-details-marker{display:none}
-details.mini>summary::after{content:"＋";margin-left:auto;color:var(--c)}
+details.mini>summary::after{content:"＋";margin-left:auto;color:var(--cy)}
 details.mini[open]>summary::after{content:"－"}
 details.mini>summary:hover{background:rgba(94,246,255,.06)}
-details.mini>summary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--y)}
+details.mini>summary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--cy)}
 details.mini .in{padding:0 12px 12px;font-size:15px}
 details.mini .in ul{padding-left:18px;margin:6px 0}
 .nope{list-style:none;padding:0;margin:8px 0}
 .nope li{padding:8px 0 8px 28px;position:relative;border-top:1px dashed var(--line)}
-.nope li::before{content:"✕";position:absolute;left:4px;top:8px;color:var(--r);font-weight:900}
+.nope li::before{content:"✕";position:absolute;left:4px;top:8px;color:var(--red);font-weight:900}
+.nope b{color:#fff}
 
-/* vote */
-.vrow{border:1px solid var(--line);background:var(--panel2,#13131b);padding:10px 12px 12px;margin:0 0 10px;min-width:0}
-.vrow legend{font:700 17px var(--disp);color:var(--y);padding:0 6px}
+/* ===== vote ===== */
+.vrow{border:1px solid var(--line);background:rgba(255,92,87,.04);padding:10px 12px 12px;margin:0 0 10px;min-width:0}
+.vrow legend{font:700 15px var(--hud);letter-spacing:2px;color:var(--cy);padding:0 6px}
 .vnow{font-size:15px;color:var(--mut);margin:0 0 8px}
-.vnow b{color:var(--g)}
+.vnow b{color:var(--yl)}
 .vopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 @media (min-width:720px){.vopts{grid-template-columns:repeat(6,1fr)}}
-.vopt{
-  display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 4px;
-  border:1px solid var(--c);color:var(--c);font-weight:700;font-size:15px;cursor:pointer;line-height:1.2;
+.vopt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 4px;
+  border:1px solid var(--red);color:var(--red);font-weight:700;font-size:15px;cursor:pointer;line-height:1.2;
   clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
-  transition:background-color .15s,color .15s,border-color .15s;
-}
-.vopt:hover{background:rgba(94,246,255,.14)}
-input.sr:checked+.vopt{background:var(--y);color:#07070a;border-color:var(--y)}
-input.sr:focus-visible+.vopt{box-shadow:inset 0 0 0 3px var(--m)}
+  transition:background-color .15s,color .15s,border-color .15s}
+.vopt:hover{background:rgba(255,92,87,.14)}
+input.sr:checked+.vopt{background:var(--yl);color:#000;border-color:var(--yl)}
+input.sr:focus-visible+.vopt{box-shadow:inset 0 0 0 3px var(--cy)}
 .stats{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
-.stats li{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.stats li{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;font-size:15px}
 .pips{display:flex;gap:4px}
-.pips i{width:22px;height:14px;border:1px solid var(--c);display:block}
-.pips i.on{background:var(--y);border-color:var(--y)}
-.lead{font:700 18px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--g);margin:10px 0}
+.pips i{width:22px;height:12px;border:1px solid var(--red);display:block}
+.pips i.on{background:var(--yl);border-color:var(--yl)}
+.lead{font:700 18px/1.4 var(--body);color:var(--yl);margin:10px 0}
 .vactions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
-.preview{font-size:15px;color:var(--txt,#ececf1);background:#0a0a0f;border:1px dashed var(--line);padding:8px 10px;margin:8px 0}
-.msg{min-height:24px;color:var(--g);font-weight:700;font-size:15px}
-#copyBox textarea{width:100%;min-height:90px;background:#0a0a0f;color:var(--txt,#ececf1);border:1px solid var(--y);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:8px}
+.preview{font-size:15px;color:var(--txt);background:#0b0b0e;border:1px dashed var(--dim);padding:8px 10px;margin:8px 0}
+.msg{min-height:24px;color:var(--yl);font-weight:700;font-size:15px}
+#copyBox textarea{width:100%;min-height:90px;background:#0b0b0e;color:var(--txt);border:1px solid var(--yl);font:15px/1.5 var(--body);padding:8px}
 
-/* sources */
+/* ===== shards: reminders + sources ===== */
 .src{columns:1;padding-left:20px;margin:6px 0}
 @media (min-width:720px){.src{columns:2;column-gap:28px}}
 .src li{margin:6px 0;break-inside:avoid}
+.src li::marker{color:var(--dim)}
 .src a{display:inline-block;min-height:32px;padding:4px 0}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;color:var(--mut);font-size:15px}
+footer{max-width:1320px;margin:10px auto 0;border-top:1px solid var(--dim);padding:16px 14px 40px;color:#b0807d;font-size:14px;letter-spacing:.5px}
+@media (min-width:900px){footer{padding:16px 32px 40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
 
-<header class="wrap hd" id="top">
+<header class="top" id="top">
+  <div class="logo" id="logo" aria-hidden="true">JOURNAL</div>
+  <nav class="tabs" aria-label="分頁">
+    <a href="#v-journal" data-v="journal" class="act">JOURNAL<small>任務</small></a>
+    <a href="#v-database" data-v="database">DATABASE<small>分數・比較</small></a>
+    <a href="#v-vote" data-v="vote">VOTE<small>投票</small></a>
+    <a href="#v-shards" data-v="shards">SHARDS<small>提醒・來源</small></a>
+  </nav>
+  <div class="meta">TOKYO // 2027.01.28（四）<br>DAY TRIP // 上野出發 · 一家三口</div>
+</header>
+
+<main>
+
+<div class="view act" id="v-journal"><div class="wrap">
+<div class="jgrid">
+<div class="side">
+<section class="brief" aria-label="任務簡報">
   <div class="hud">
     <span class="tag c">TOKYO // JST</span>
     <span class="tag">STATUS: OPEN</span>
@@ -262,154 +339,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
     <p>理由：媽媽最有感（花、海、老街、甜點），新幹線單程約 45 分，下雨有室內備案，而且不用搶票。</p>
     <p class="mut small">這是推薦，不是決定；最後由爸爸、媽媽、SINGYUE 一起投票決定。</p>
   </div>
-  <nav class="jump" aria-label="快速跳轉">
-    <a class="btn" href="#board">任務卡</a>
-    <a class="btn" href="#score">分數</a>
-    <a class="btn" href="#compare">比較表</a>
-    <a class="btn" href="#detail">詳細</a>
-    <a class="btn y" href="#vote">🗳️ 投票</a>
-    <a class="btn" href="#sources">來源</a>
+</section>
+  <nav class="list" aria-label="任務清單">
+    <h3>MAIN JOB</h3>
+    <a class="q" href="#qa" data-q="qa"><span class="ic"></span><span><span class="ql">A</span>熱海</span><small>約 20:00 回上野</small></a>
+    <h3>SIDE JOBS</h3>
+    <a class="q" href="#qb" data-q="qb"><span class="ic"></span><span><span class="ql">B</span>江之島</span><small>約 21:00 回上野</small></a>
+    <a class="q" href="#qc" data-q="qc"><span class="ic"></span><span><span class="ql">C</span>吉卜力＋吉祥寺</span><small>要先查票</small></a>
+    <h3>GIGS</h3>
+    <a class="q" href="#qd" data-q="qd"><span class="ic"></span><span><span class="ql">D</span>其他短行程</span><small>備案</small></a>
   </nav>
-</header>
-
-<main class="wrap">
-
-<!-- QUEST BOARD -->
-<section id="board" aria-labelledby="h-board">
-  <h2 id="h-board"><span class="k">// SELECT QUEST</span>QUEST BOARD</h2>
-  <div class="cards">
-    <article class="panel g card">
-      <div><span class="tag solid">QUEST A</span><span class="tag gsolid">RECOMMENDED</span></div>
-      <h3>🌸 熱海</h3>
-      <p class="hl">早櫻・梅花・海・溫泉街散步，新幹線約 45 分。</p>
-      <ul class="kv">
-        <li><b>回到上野</b><span>約 20:00</span></li>
-        <li><b>約花費</b><span>新幹線約 ¥21,340＋門票 ¥600–5,050</span></li>
-      </ul>
-      <div class="qvbox"><div class="lbl">VOTE // 誰投這個？</div>
-        <div class="qv">
-          <button type="button" class="btn qvb" data-m="dad" data-o="A" aria-pressed="false">爸爸</button>
-          <button type="button" class="btn qvb" data-m="mom" data-o="A" aria-pressed="false">媽媽</button>
-          <button type="button" class="btn qvb" data-m="kid" data-o="A" aria-pressed="false">SINGYUE</button>
-        </div>
-      </div>
-    </article>
-    <article class="panel c card">
-      <div><span class="tag solid">QUEST B</span><span class="tag c">次選</span></div>
-      <h3>🐠 江之島</h3>
-      <p class="hl">新江之島水族館＋夕陽＋湘南の宝石點燈。</p>
-      <ul class="kv">
-        <li><b>回到上野</b><span>約 21:00（偏晚）<br>精簡版 18:30</span></li>
-        <li><b>約花費</b><span>約 ¥14,000（舊版估算）</span></li>
-      </ul>
-      <div class="qvbox"><div class="lbl">VOTE // 誰投這個？</div>
-        <div class="qv">
-          <button type="button" class="btn qvb" data-m="dad" data-o="B" aria-pressed="false">爸爸</button>
-          <button type="button" class="btn qvb" data-m="mom" data-o="B" aria-pressed="false">媽媽</button>
-          <button type="button" class="btn qvb" data-m="kid" data-o="B" aria-pressed="false">SINGYUE</button>
-        </div>
-      </div>
-    </article>
-    <article class="panel m card">
-      <div><span class="tag solid">QUEST C</span><span class="tag m">要先查票</span></div>
-      <h3>🎬 吉卜力美術館＋吉祥寺</h3>
-      <p class="hl">SINGYUE 第一次去；有票才成立。</p>
-      <ul class="kv">
-        <li><b>回到上野</b><span>吉祥寺晚餐後（時間待確認）</span></li>
-        <li><b>約花費</b><span>約 ¥5,600</span></li>
-      </ul>
-      <div class="qvbox"><div class="lbl">VOTE // 誰投這個？</div>
-        <div class="qv">
-          <button type="button" class="btn qvb" data-m="dad" data-o="C" aria-pressed="false">爸爸</button>
-          <button type="button" class="btn qvb" data-m="mom" data-o="C" aria-pressed="false">媽媽</button>
-          <button type="button" class="btn qvb" data-m="kid" data-o="C" aria-pressed="false">SINGYUE</button>
-        </div>
-      </div>
-    </article>
-    <article class="panel card">
-      <div><span class="tag solid">QUEST D</span><span class="tag">備案</span></div>
-      <h3>🧩 其他短行程</h3>
-      <p class="hl">橫濱合味道紀念館／三麗鷗彩虹樂園／藤子・F・不二雄博物館。</p>
-      <ul class="kv">
-        <li><b>回到上野</b><span>依選項不同</span></li>
-        <li><b>約花費</b><span>橫濱約 ¥5,600<br>三麗鷗 ¥12,000＋交通<br>藤子 ¥2,500＋交通</span></li>
-      </ul>
-      <div class="qvbox"><div class="lbl">VOTE // D 有三個小選項</div>
-        <a class="btn" href="#vote">到投票區選 ↓</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- SCORE -->
-<section id="score" aria-labelledby="h-score">
-  <h2 id="h-score"><span class="k">// SCORE</span>分數（爸爸的估分）</h2>
-  <p class="small mut">滿分 5。這是爸爸的估分，不是客觀數據。可以換權重看看排名怎麼變。</p>
-  <div class="modes" role="group" aria-label="權重模式">
-    <button type="button" class="btn modeb" data-mode="base" aria-pressed="true">預設</button>
-    <button type="button" class="btn modeb" data-mode="mom" aria-pressed="false">媽媽優先</button>
-    <button type="button" class="btn modeb" data-mode="kid" aria-pressed="false">孩子優先</button>
-  </div>
-  <p class="weights" id="weights"></p>
-  <ol class="slist" id="slist" aria-live="polite"></ol>
-</section>
-
-<!-- COMPARE -->
-<section id="compare" aria-labelledby="h-cmp">
-  <h2 id="h-cmp"><span class="k">// COMPARE</span>並排比較</h2>
-  <span class="hint" aria-hidden="true">← 左右滑動 →</span>
-  <div class="tblwrap" tabindex="0" role="region" aria-label="A、B、C 比較表（可左右捲動）">
-    <table class="cmp">
-      <thead>
-        <tr><th scope="col">項目</th><th scope="col" class="a">A 熱海 ★</th><th scope="col">B 江之島</th><th scope="col">C 吉卜力</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">交通時間<br>（單程）</th>
-          <td>約 1 小時：上野→東京約 7 分＋新幹線約 45 分<br><span class="mut">JR 直達約 1 小時 45 分（不用轉車）</span></td>
-          <td>約 1 小時 45 分：上野→新宿約 25 分＋ロマンスカー約 65 分</td>
-          <td>電車＋公車 <span class="tbc">待確認</span></td></tr>
-        <tr><th scope="row">回到上野</th>
-          <td>約 20:00</td>
-          <td>約 21:00（偏晚）<br>精簡版 18:30</td>
-          <td>吉祥寺晚餐後 <span class="tbc">待確認</span></td></tr>
-        <tr><th scope="row">SINGYUE<br>會得到</th>
-          <td>🚄 新幹線、足湯、熱海城＋トリックアート（自選）</td>
-          <td>🐠 大型室內水族館、自己選區域、ロマンスカー</td>
-          <td>🎬 第一次去，館內自由走逛（館內不能拍照）</td></tr>
-        <tr><th scope="row">媽媽會得到<br><span class="mut small">（推估）</span></th>
-          <td>早櫻／梅、老洋館（起雲閣）、海邊與溫泉街、甜點</td>
-          <td>海邊日落＋點燈、拍照氣氛好；海風冷</td>
-          <td>重遊，沒有新體驗</td></tr>
-        <tr><th scope="row">吃什麼</th>
-          <td>午：KICHI+ <span class="star">4.2★</span>（248 則）<br>晚：釜つる <span class="star">4.3★</span>（540 則）</td>
-          <td>午：水族館內輕食（未查評分）<br>早晚餐：江之島亭 <span class="star">4.2★</span>（1,571 則）</td>
-          <td>Rojiura Curry SAMURAI <span class="star">4.3★</span>（837 則）或 La Befana <span class="star">4.3★</span>（775 則）</td></tr>
-        <tr><th scope="row">下雨備案</th>
-          <td>熱海城＋トリックアート或起雲閣（室內）</td>
-          <td>只去水族館＋藤沢／新宿吃晚餐</td>
-          <td>主體在室內，只有往返步行會淋到</td></tr>
-        <tr><th scope="row">累不累</th>
-          <td>還好（低疲勞 4/5）</td>
-          <td>有點累：戶外、風大、上島爬坡（3/5）</td>
-          <td>很不累（5/5）</td></tr>
-        <tr><th scope="row">約花費<br><span class="mut small">交通＋門票</span></th>
-          <td>新幹線約 ¥21,340＋門票 ¥600–5,050<br><span class="mut">JR 直達約 ¥10,450＋門票</span></td>
-          <td>約 ¥14,000（舊版估算）</td>
-          <td>約 ¥5,600</td></tr>
-        <tr><th scope="row">要先處理</th>
-          <td>不用搶票；晚餐建議訂位</td>
-          <td>江之島亭不能訂位、現場發號碼牌</td>
-          <td>爸爸登入ローチケ查 1/28 有沒有票</td></tr>
-        <tr><th scope="row">分數（預設）</th>
-          <td><b class="star">3.90</b></td>
-          <td><b class="star">3.80</b></td>
-          <td><b class="star">3.80</b></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small mut">QUEST D 的三個小選項在下方「QUEST D」另外列。</p>
-</section>
-
+</div>
 <!-- DETAILS -->
 <section id="detail" aria-labelledby="h-detail">
   <h2 id="h-detail"><span class="k">// QUEST LOG</span>任務詳細</h2>
@@ -751,6 +691,149 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
   </details>
 </section>
 
+</div>
+</div></div>
+
+<div class="view" id="v-database"><div class="wrap">
+<!-- SCORE -->
+<section id="score" aria-labelledby="h-score">
+  <h2 id="h-score"><span class="k">// SCORE</span>分數（爸爸的估分）</h2>
+  <p class="small mut">滿分 5。這是爸爸的估分，不是客觀數據。可以換權重看看排名怎麼變。</p>
+  <div class="modes" role="group" aria-label="權重模式">
+    <button type="button" class="btn modeb" data-mode="base" aria-pressed="true">預設</button>
+    <button type="button" class="btn modeb" data-mode="mom" aria-pressed="false">媽媽優先</button>
+    <button type="button" class="btn modeb" data-mode="kid" aria-pressed="false">孩子優先</button>
+  </div>
+  <p class="weights" id="weights"></p>
+  <ol class="slist" id="slist" aria-live="polite"></ol>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" aria-labelledby="h-cmp">
+  <h2 id="h-cmp"><span class="k">// COMPARE</span>並排比較</h2>
+  <span class="hint" aria-hidden="true">← 左右滑動 →</span>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="A、B、C 比較表（可左右捲動）">
+    <table class="cmp">
+      <thead>
+        <tr><th scope="col">項目</th><th scope="col" class="a">A 熱海 ★</th><th scope="col">B 江之島</th><th scope="col">C 吉卜力</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">交通時間<br>（單程）</th>
+          <td>約 1 小時：上野→東京約 7 分＋新幹線約 45 分<br><span class="mut">JR 直達約 1 小時 45 分（不用轉車）</span></td>
+          <td>約 1 小時 45 分：上野→新宿約 25 分＋ロマンスカー約 65 分</td>
+          <td>電車＋公車 <span class="tbc">待確認</span></td></tr>
+        <tr><th scope="row">回到上野</th>
+          <td>約 20:00</td>
+          <td>約 21:00（偏晚）<br>精簡版 18:30</td>
+          <td>吉祥寺晚餐後 <span class="tbc">待確認</span></td></tr>
+        <tr><th scope="row">SINGYUE<br>會得到</th>
+          <td>🚄 新幹線、足湯、熱海城＋トリックアート（自選）</td>
+          <td>🐠 大型室內水族館、自己選區域、ロマンスカー</td>
+          <td>🎬 第一次去，館內自由走逛（館內不能拍照）</td></tr>
+        <tr><th scope="row">媽媽會得到<br><span class="mut small">（推估）</span></th>
+          <td>早櫻／梅、老洋館（起雲閣）、海邊與溫泉街、甜點</td>
+          <td>海邊日落＋點燈、拍照氣氛好；海風冷</td>
+          <td>重遊，沒有新體驗</td></tr>
+        <tr><th scope="row">吃什麼</th>
+          <td>午：KICHI+ <span class="star">4.2★</span>（248 則）<br>晚：釜つる <span class="star">4.3★</span>（540 則）</td>
+          <td>午：水族館內輕食（未查評分）<br>早晚餐：江之島亭 <span class="star">4.2★</span>（1,571 則）</td>
+          <td>Rojiura Curry SAMURAI <span class="star">4.3★</span>（837 則）或 La Befana <span class="star">4.3★</span>（775 則）</td></tr>
+        <tr><th scope="row">下雨備案</th>
+          <td>熱海城＋トリックアート或起雲閣（室內）</td>
+          <td>只去水族館＋藤沢／新宿吃晚餐</td>
+          <td>主體在室內，只有往返步行會淋到</td></tr>
+        <tr><th scope="row">累不累</th>
+          <td>還好（低疲勞 4/5）</td>
+          <td>有點累：戶外、風大、上島爬坡（3/5）</td>
+          <td>很不累（5/5）</td></tr>
+        <tr><th scope="row">約花費<br><span class="mut small">交通＋門票</span></th>
+          <td>新幹線約 ¥21,340＋門票 ¥600–5,050<br><span class="mut">JR 直達約 ¥10,450＋門票</span></td>
+          <td>約 ¥14,000（舊版估算）</td>
+          <td>約 ¥5,600</td></tr>
+        <tr><th scope="row">要先處理</th>
+          <td>不用搶票；晚餐建議訂位</td>
+          <td>江之島亭不能訂位、現場發號碼牌</td>
+          <td>爸爸登入ローチケ查 1/28 有沒有票</td></tr>
+        <tr><th scope="row">分數（預設）</th>
+          <td><b class="star">3.90</b></td>
+          <td><b class="star">3.80</b></td>
+          <td><b class="star">3.80</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small mut">QUEST D 的三個小選項在下方「QUEST D」另外列。</p>
+</section>
+
+</div></div>
+
+<div class="view" id="v-vote"><div class="wrap">
+<!-- QUEST BOARD -->
+<section id="board" aria-labelledby="h-board">
+  <h2 id="h-board"><span class="k">// SELECT QUEST</span>QUEST BOARD</h2>
+  <div class="cards">
+    <article class="panel g card">
+      <div><span class="tag solid">QUEST A</span><span class="tag gsolid">RECOMMENDED</span></div>
+      <h3>🌸 熱海</h3>
+      <p class="hl">早櫻・梅花・海・溫泉街散步，新幹線約 45 分。</p>
+      <ul class="kv">
+        <li><b>回到上野</b><span>約 20:00</span></li>
+        <li><b>約花費</b><span>新幹線約 ¥21,340＋門票 ¥600–5,050</span></li>
+      </ul>
+      <div class="qvbox"><div class="lbl">VOTE // 誰投這個？</div>
+        <div class="qv">
+          <button type="button" class="btn qvb" data-m="dad" data-o="A" aria-pressed="false">爸爸</button>
+          <button type="button" class="btn qvb" data-m="mom" data-o="A" aria-pressed="false">媽媽</button>
+          <button type="button" class="btn qvb" data-m="kid" data-o="A" aria-pressed="false">SINGYUE</button>
+        </div>
+      </div>
+    </article>
+    <article class="panel c card">
+      <div><span class="tag solid">QUEST B</span><span class="tag c">次選</span></div>
+      <h3>🐠 江之島</h3>
+      <p class="hl">新江之島水族館＋夕陽＋湘南の宝石點燈。</p>
+      <ul class="kv">
+        <li><b>回到上野</b><span>約 21:00（偏晚）<br>精簡版 18:30</span></li>
+        <li><b>約花費</b><span>約 ¥14,000（舊版估算）</span></li>
+      </ul>
+      <div class="qvbox"><div class="lbl">VOTE // 誰投這個？</div>
+        <div class="qv">
+          <button type="button" class="btn qvb" data-m="dad" data-o="B" aria-pressed="false">爸爸</button>
+          <button type="button" class="btn qvb" data-m="mom" data-o="B" aria-pressed="false">媽媽</button>
+          <button type="button" class="btn qvb" data-m="kid" data-o="B" aria-pressed="false">SINGYUE</button>
+        </div>
+      </div>
+    </article>
+    <article class="panel m card">
+      <div><span class="tag solid">QUEST C</span><span class="tag m">要先查票</span></div>
+      <h3>🎬 吉卜力美術館＋吉祥寺</h3>
+      <p class="hl">SINGYUE 第一次去；有票才成立。</p>
+      <ul class="kv">
+        <li><b>回到上野</b><span>吉祥寺晚餐後（時間待確認）</span></li>
+        <li><b>約花費</b><span>約 ¥5,600</span></li>
+      </ul>
+      <div class="qvbox"><div class="lbl">VOTE // 誰投這個？</div>
+        <div class="qv">
+          <button type="button" class="btn qvb" data-m="dad" data-o="C" aria-pressed="false">爸爸</button>
+          <button type="button" class="btn qvb" data-m="mom" data-o="C" aria-pressed="false">媽媽</button>
+          <button type="button" class="btn qvb" data-m="kid" data-o="C" aria-pressed="false">SINGYUE</button>
+        </div>
+      </div>
+    </article>
+    <article class="panel card">
+      <div><span class="tag solid">QUEST D</span><span class="tag">備案</span></div>
+      <h3>🧩 其他短行程</h3>
+      <p class="hl">橫濱合味道紀念館／三麗鷗彩虹樂園／藤子・F・不二雄博物館。</p>
+      <ul class="kv">
+        <li><b>回到上野</b><span>依選項不同</span></li>
+        <li><b>約花費</b><span>橫濱約 ¥5,600<br>三麗鷗 ¥12,000＋交通<br>藤子 ¥2,500＋交通</span></li>
+      </ul>
+      <div class="qvbox"><div class="lbl">VOTE // D 有三個小選項</div>
+        <a class="btn" href="#vote">到投票區選 ↓</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- VOTE -->
 <section id="vote" aria-labelledby="h-vote">
   <h2 id="h-vote"><span class="k">// VOTE</span>🗳️ 投票</h2>
@@ -775,6 +858,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
   </div>
 </section>
 
+</div></div>
+
+<div class="view" id="v-shards"><div class="wrap">
 <!-- REMINDERS -->
 <section id="remind" aria-labelledby="h-remind">
   <h2 id="h-remind"><span class="k">// SIDE NOTES</span>⚠️ 備案／提醒</h2>
@@ -829,9 +915,11 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
   </ul>
 </section>
 
+</div></div>
+
 </main>
 
-<footer class="wrap">
+<footer>
   <p>整理：2026/12/12 · 資料來自各官方／評分網站，出發前會再確認 · 標『待確認』的還沒查到可靠資料</p>
   <p><a class="btn" href="#top">↑ 回到最上面</a></p>
 </footer>
@@ -1118,6 +1206,91 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;colo
     }
   });
   render();
+})();
+/* ---------- tabs (JOURNAL / DATABASE / VOTE / SHARDS) + quest list ---------- */
+(function(){
+  'use strict';
+  var K_UI = 'qb0128_ui_v1';
+  var ui = {};
+  try{ ui = JSON.parse(window.localStorage.getItem(K_UI)) || {}; }catch(e){ ui = {}; }
+  function saveUi(){ try{ window.localStorage.setItem(K_UI, JSON.stringify(ui)); }catch(e){} }
+  var VIEWS = {journal:'JOURNAL', database:'DATABASE', vote:'VOTE', shards:'SHARDS'};
+  var ROUTE = {
+    'v-journal':'journal', detail:'journal', qa:'journal', qb:'journal', qc:'journal', qd:'journal',
+    'v-database':'database', score:'database', compare:'database',
+    'v-vote':'vote', board:'vote', vote:'vote',
+    'v-shards':'shards', remind:'shards', sources:'shards'
+  };
+  var QUESTS = ['qa','qb','qc','qd'];
+  var tabs = document.querySelectorAll('.tabs a[data-v]');
+  var items = document.querySelectorAll('a.q[data-q]');
+  var logo = document.getElementById('logo');
+
+  function showView(v){
+    if(!VIEWS[v]) v = 'journal';
+    Array.prototype.forEach.call(document.querySelectorAll('.view'), function(el){
+      el.classList.toggle('act', el.id === 'v-' + v);
+    });
+    Array.prototype.forEach.call(tabs, function(t){
+      var on = t.getAttribute('data-v') === v;
+      t.classList.toggle('act', on);
+      if(on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    if(logo) logo.textContent = VIEWS[v];
+    ui.v = v; saveUi();
+  }
+  function showQuest(q){
+    if(QUESTS.indexOf(q) < 0) q = 'qa';
+    QUESTS.forEach(function(id){
+      var d = document.getElementById(id);
+      if(!d) return;
+      d.hidden = (id !== q);
+      if(id === q) d.open = true;
+    });
+    Array.prototype.forEach.call(items, function(a){
+      var on = a.getAttribute('data-q') === q;
+      a.classList.toggle('on', on);
+      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    ui.q = q; saveUi();
+  }
+  function go(id, fromClick){
+    if(id === 'top' || id === ''){ window.scrollTo(0, 0); return true; }
+    var v = ROUTE[id];
+    if(!v) return false;
+    showView(v);
+    if(QUESTS.indexOf(id) >= 0){
+      showQuest(id);
+      if(fromClick && window.innerWidth < 900){ document.getElementById(id).scrollIntoView(); }
+      else if(fromClick){ window.scrollTo(0, 0); }
+    } else if(id.indexOf('v-') === 0){
+      window.scrollTo(0, 0);
+    } else {
+      var el = document.getElementById(id);
+      if(el) el.scrollIntoView();
+    }
+    return true;
+  }
+
+  /* quest panels stay open inside the journal; summary is the panel header */
+  Array.prototype.forEach.call(document.querySelectorAll('details.quest>summary'), function(s){
+    s.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(go(id, true)){
+      e.preventDefault();
+      try{ history.replaceState(null, '', id === 'top' ? location.pathname + location.search : '#' + id); }catch(err){}
+    }
+  });
+  window.addEventListener('hashchange', function(){ go(location.hash.slice(1), true); });
+
+  showQuest(ui.q);
+  var h = location.hash.slice(1);
+  if(!(h && go(h, false))) showView(ui.v);
+  if(h && QUESTS.indexOf(h) >= 0) showQuest(h);
 })();
 </script>
 </body>
