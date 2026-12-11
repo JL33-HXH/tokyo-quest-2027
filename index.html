@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070a">
 <meta name="robots" content="noindex,nofollow">
 <title>QUEST BOARD // 1/28 東京一日遊</title>
 <style>
 :root{
+  color-scheme:dark;
   --bg:#07070a;--panel:#0e0e14;--panel2:#13131b;--line:#2c2c3a;
   --txt:#ececf1;--mut:#b3b6c2;
   --y:#FCEE0A;--c:#5EF6FF;--m:#FF2A6D;--r:#FF5C57;--g:#39FF88;
@@ -14,9 +17,14 @@
   --disp:"Orbitron","Rajdhani","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html{
+  -webkit-text-size-adjust:100%;scroll-behavior:auto;
+  color-scheme:dark;min-height:100%;
+  background-color:#07070a;background-color:var(--bg,#07070a);
+}
 body{
-  margin:0;background-color:var(--bg);color:var(--txt);
+  margin:0;min-height:100%;min-height:100vh;color:#ececf1;color:var(--txt,#ececf1);
+  background-color:#07070a;background-color:var(--bg,#07070a);
   font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   overflow-x:hidden;overflow-wrap:anywhere;
   background-image:linear-gradient(rgba(94,246,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(94,246,255,.035) 1px,transparent 1px);
@@ -29,7 +37,7 @@ a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 section{margin:34px 0}
 h1,h2,h3{font-family:var(--disp);letter-spacing:.03em;line-height:1.3;margin:0}
 h1{font-size:26px;color:var(--y);margin:10px 0 6px}
-h1 span{display:block;color:var(--txt);font-size:22px}
+h1 span{display:block;color:var(--txt,#ececf1);font-size:22px}
 h2{font-size:21px;color:var(--y);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 h2 .k{color:var(--c);font-size:14px;display:block;letter-spacing:.12em}
 h3{font-size:17px;color:var(--c);margin:18px 0 8px}
@@ -49,7 +57,7 @@ p{margin:8px 0}
 
 /* cut panels */
 .panel{
-  position:relative;background:var(--panel);border:1px solid var(--bc,var(--line));padding:16px;
+  position:relative;background:var(--panel,#0e0e14);border:1px solid var(--bc,var(--line));padding:16px;
   clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
 }
 .panel::before,.panel::after{content:"";position:absolute;width:var(--cut);height:var(--cut);pointer-events:none;
@@ -82,7 +90,7 @@ p{margin:8px 0}
 .hud{display:flex;flex-wrap:wrap;margin-top:4px}
 .sub{font-family:var(--disp);color:var(--c);margin:0 0 10px;font-size:16px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
-.rules li{border-left:3px solid var(--c);padding:6px 10px;background:var(--panel);font-size:15px}
+.rules li{border-left:3px solid var(--c);padding:6px 10px;background:var(--panel,#0e0e14);font-size:15px}
 .rec p{margin:6px 0}
 nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 nav.jump .btn{padding:8px 12px;font-size:15px}
@@ -92,7 +100,7 @@ nav.jump .btn{padding:8px 12px;font-size:15px}
 @media (min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:960px){.cards{grid-template-columns:repeat(4,1fr)}}
 .card{display:flex;flex-direction:column;gap:6px}
-.card h3{margin:2px 0 0;font-size:19px;color:var(--txt)}
+.card h3{margin:2px 0 0;font-size:19px;color:var(--txt,#ececf1)}
 .card .hl{margin:2px 0 6px}
 .kv{list-style:none;margin:0;padding:0;font-size:15px}
 .kv li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
@@ -107,7 +115,7 @@ nav.jump .btn{padding:8px 12px;font-size:15px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
 .weights{font-size:15px;color:var(--mut);margin:4px 0 12px}
 .slist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.srow{background:var(--panel);border:1px solid var(--line);padding:10px 12px}
+.srow{background:var(--panel,#0e0e14);border:1px solid var(--line);padding:10px 12px}
 .srow.top{border-color:var(--g)}
 .shead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .srank{font:700 14px var(--disp);color:var(--c);min-width:28px}
@@ -122,7 +130,7 @@ nav.jump .btn{padding:8px 12px;font-size:15px}
 /* table */
 .hint{display:block;text-align:center;font:700 14px var(--disp);color:var(--c);letter-spacing:.1em;margin:0 0 6px}
 @media (min-width:820px){.hint{display:none}}
-.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:var(--panel);max-width:100%}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);background:var(--panel,#0e0e14);max-width:100%}
 .tblwrap:focus-visible{outline:2px solid var(--y)}
 table.cmp{border-collapse:separate;border-spacing:0;min-width:760px;width:100%}
 .cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;font-size:15px}
@@ -142,7 +150,7 @@ details.quest>summary{
 details.quest>summary::-webkit-details-marker{display:none}
 details.quest>summary:hover{background:rgba(94,246,255,.06)}
 details.quest>summary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--y)}
-.sumt{font:700 19px/1.3 var(--disp);color:var(--txt);flex:1 1 100%}
+.sumt{font:700 19px/1.3 var(--disp);color:var(--txt,#ececf1);flex:1 1 100%}
 .arrow{font:700 14px var(--disp);color:var(--c);margin-left:auto}
 details.quest .arrow::after{content:"▸ 展開"}
 details.quest[open] .arrow::after{content:"▾ 收合"}
@@ -150,7 +158,7 @@ details.quest[open] .arrow::after{content:"▾ 收合"}
 .prog{font:700 13px var(--disp);color:var(--g);letter-spacing:.06em}
 .g2{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:720px){.g2{grid-template-columns:1fr 1fr}}
-.box{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--bl,var(--c));padding:10px 12px}
+.box{background:var(--panel2,#13131b);border:1px solid var(--line);border-left:3px solid var(--bl,var(--c));padding:10px 12px}
 .box h4{margin:0 0 6px;font-size:16px;color:var(--bl,var(--c))}
 .box ul{margin:4px 0;padding-left:20px}
 .box li{margin:4px 0}
@@ -183,7 +191,7 @@ ul.tl label:focus-within{background:rgba(252,238,10,.08);outline:1px dashed var(
 /* D mini cards */
 .minis{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:760px){.minis{grid-template-columns:repeat(3,1fr)}}
-details.mini{background:var(--panel2);border:1px solid var(--line);border-top:3px solid var(--c)}
+details.mini{background:var(--panel2,#13131b);border:1px solid var(--line);border-top:3px solid var(--c)}
 details.mini>summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 12px;font-weight:700;display:flex;align-items:center;gap:8px;transition:background-color .15s}
 details.mini>summary::-webkit-details-marker{display:none}
 details.mini>summary::after{content:"＋";margin-left:auto;color:var(--c)}
@@ -197,7 +205,7 @@ details.mini .in ul{padding-left:18px;margin:6px 0}
 .nope li::before{content:"✕";position:absolute;left:4px;top:8px;color:var(--r);font-weight:900}
 
 /* vote */
-.vrow{border:1px solid var(--line);background:var(--panel2);padding:10px 12px 12px;margin:0 0 10px;min-width:0}
+.vrow{border:1px solid var(--line);background:var(--panel2,#13131b);padding:10px 12px 12px;margin:0 0 10px;min-width:0}
 .vrow legend{font:700 17px var(--disp);color:var(--y);padding:0 6px}
 .vnow{font-size:15px;color:var(--mut);margin:0 0 8px}
 .vnow b{color:var(--g)}
@@ -219,9 +227,9 @@ input.sr:focus-visible+.vopt{box-shadow:inset 0 0 0 3px var(--m)}
 .pips i.on{background:var(--y);border-color:var(--y)}
 .lead{font:700 18px/1.4 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--g);margin:10px 0}
 .vactions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
-.preview{font-size:15px;color:var(--txt);background:#0a0a0f;border:1px dashed var(--line);padding:8px 10px;margin:8px 0}
+.preview{font-size:15px;color:var(--txt,#ececf1);background:#0a0a0f;border:1px dashed var(--line);padding:8px 10px;margin:8px 0}
 .msg{min-height:24px;color:var(--g);font-weight:700;font-size:15px}
-#copyBox textarea{width:100%;min-height:90px;background:#0a0a0f;color:var(--txt);border:1px solid var(--y);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:8px}
+#copyBox textarea{width:100%;min-height:90px;background:#0a0a0f;color:var(--txt,#ececf1);border:1px solid var(--y);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:8px}
 
 /* sources */
 .src{columns:1;padding-left:20px;margin:6px 0}
