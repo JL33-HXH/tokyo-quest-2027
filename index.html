@@ -278,7 +278,7 @@ footer p{margin:6px 0}
 <div class="wrap">
 <footer>
   <p class="mono">SOURCE // NOTION 行程頁 2026-12-16</p>
-  <p>內容依 Notion 日本行頁面（12/10 精簡版、12/15 行前檢查、12/16 的 1/26 調整）整理。時間皆為日本時間 JST；班次以 2026 年時刻推估，出發前要對 2027 年時刻表。標「建議」的是還沒定案，⚠ 是待確認。</p>
+  <p>內容依 Notion 日本行頁面（12/10 精簡版、12/15 行前檢查、12/16 的 1/26 調整與 1/28 吉祥寺選項）整理。時間皆為日本時間 JST；班次以 2026 年時刻推估，出發前要對 2027 年時刻表。標「建議」的是還沒定案，⚠ 是待確認。</p>
   <p>預約編號、付款金額和住址不放在這頁，請看 Notion。打勾與追蹤狀態只存在你這台裝置的瀏覽器，不會同步到其他人或其他裝置。</p>
 </footer>
 </div>
@@ -506,7 +506,11 @@ const CANDS = [
  {key:"yokohama",code:"F",name:"橫濱",cost:"約 ¥5,600",ret:"約 21:15 回上野",
   hl:"合味道紀念館、港邊加中華街。",
   steps:["約 11:30 到櫻木町","13:00–16:30 合味道紀念館（週二休，1/28 有開）","紅磚倉庫／港未來","18:00 中華街晚餐（要先訂位，點不辣的菜）","約 21:15 回上野"],
-  note:"Cosmo World 摩天輪週四常休。"}
+  note:"Cosmo World 摩天輪週四常休。"},
+ {key:"kichijoji",code:"G",name:"吉祥寺＋井之頭公園",cost:"約 ¥5,400（沒票約 ¥3,000）",ret:"約 17:30 回上野",
+  hl:"離上野最近，半天輕鬆走：公園、小動物園，搶得到票再加吉卜力美術館。",
+  steps:["約 10:30 上野 → JR 中央線 → 吉祥寺，約 35 分","井之頭恩賜公園散步","井之頭自然文化園（9:30–17:00，最後入園 16:00；小學生免費）","午餐：吉祥寺站周邊，現場挑 4.2★ 以上","吉卜力美術館（有票才排；日時指定，10:00–16:00 每整點一場，從公園走約 15 分）","約 17:30 回上野"],
+  note:"吉卜力週二休，1/28 有開；1 月票 12/10 已開賣，現在就要上ローチケ看 1/28 還有沒有票。沒票就只排公園＋文化園。文化園週一休。"}
 ];
 
 /* ---------------- state ---------------- */
@@ -582,8 +586,8 @@ function renderOverview(){
   const openC = CONFIRM.filter(c=>!state.checked[c[0]]).length;
   const tr = state.tracked;
   const a28 = tr
-    ? alertBtn("top y","DECISION // 追蹤中","1/28 一日遊：正在考慮「"+candName(tr)+"」","還沒定案；點進去比較 6 個候選，選定後再訂票","day28")
-    : alertBtn("top","DECISION // 待你決定","1/28 一日遊還沒選","6 個候選：熱海、輕井澤、秩父冰柱、江之島、川越、橫濱。點進去比較","day28");
+    ? alertBtn("top y","DECISION // 追蹤中","1/28 一日遊：正在考慮「"+candName(tr)+"」","還沒定案；點進去比較 7 個候選，選定後再訂票","day28")
+    : alertBtn("top","DECISION // 待你決定","1/28 一日遊還沒選","7 個候選：熱海、輕井澤、秩父冰柱、江之島、川越、橫濱、吉祥寺。點進去比較","day28");
   const alerts = [a28];
   if(nd) alerts.push(alertBtn("y","DEADLINE // 下一個期限",nd.h,dueBadge(nd.due)+' '+nd.d,"todo"));
   alerts.push(alertBtn("","DECISION","1/29 KidZania 晚場還沒訂","全家 ¥12,600；前一天 23:55 前可免費取消","days","day-d29"));
@@ -623,7 +627,7 @@ function renderDays(){
   const days = DAYS.map(d=>{
     const p = dayProg(d);
     const tl = d.items.map((x,i)=>ckRow(d.id+"-"+i, x[1], x[0], TAGS[x[1]], x[2], x[3], x[4], x[5]?'<span class="sug">建議</span>':'')).join("");
-    const go = d.id==="d28" ? '<button type="button" class="goto" data-nav="day28"><b>! DECISION</b>目的地還沒選，進去比較 6 個候選'+(state.tracked?'（追蹤中：'+candName(state.tracked)+'）':'')+' ›</button>' : '';
+    const go = d.id==="d28" ? '<button type="button" class="goto" data-nav="day28"><b>! DECISION</b>目的地還沒選，進去比較 7 個候選'+(state.tracked?'（追蹤中：'+candName(state.tracked)+'）':'')+' ›</button>' : '';
     return '<section class="section cut day'+(d.kind==="dec"?' red dec':'')+'" id="day-'+d.id+'"><div class="in">'+
       '<div class="day-h"><span class="day-no">'+d.no+'</span><span class="day-d">'+d.date+'（'+d.dow+'）· '+d.stay+'</span><h2 class="day-t">'+d.title+(d.sug?' <span class="sug">建議</span>':'')+'</h2></div>'+
       go+
@@ -697,13 +701,13 @@ function renderDay28(){
       '<div class="eyebrow"><span>DECISION PENDING // 2027.01.28 THU</span>'+(tr?'<span>// TRACKING '+candName(tr)+'</span>':'')+'</div>'+
       '<h1>1/28 郊區一日遊：選一個</h1>'+
       '<p class="note" style="color:var(--text)">約 10:30 從上野出發，晚上回上野。原則：媽媽也會喜歡的體驗；購物排其他天；不去富士山、河口湖、御殿場。熱海、輕井澤、秩父是 Notion 上標的推薦。</p>'+
-      '<div class="chips" style="margin-top:12px"><span class="chip">6 個候選</span><span class="chip yellow">TRACK = 正在考慮</span><span class="chip red">門票未訂</span></div>'+
+      '<div class="chips" style="margin-top:12px"><span class="chip">7 個候選</span><span class="chip yellow">TRACK = 正在考慮</span><span class="chip red">門票未訂</span></div>'+
       '<p class="note">價格是全家交通＋門票估算，不含餐費；車次依 2026 時刻表，出發前要再查。</p>'+
   '</div></section>'+
   '<section class="section"><h2 class="label red">OPTIONS <span class="zh">候選目的地</span></h2><div class="cands">'+cards+'</div></section>'+
   '<section class="section cut dim"><div class="in"><h2 class="label">FALLBACK <span class="zh">備案與附註</span></h2><ul class="plain">'+
     '<li><b>天氣差：</b>江之島水族館或橫濱，室內多。</li><li><b>太累：</b>上野休息日。</li>'+
-    '<li><b>吉卜力：</b>若還考慮，1 月票 12/10 已開賣，現在就看 1/28 還有沒有票（<a href="https://l-tike.com/ghibli/calendar/" target="_blank" rel="noopener">ローチケ</a>）。</li>'+
+    '<li><b>吉卜力：</b>放在選項 G 吉祥寺裡；1 月票 12/10 已開賣，現在就看 1/28 還有沒有票（<a href="https://l-tike.com/ghibli/calendar/" target="_blank" rel="noopener">ローチケ</a>）。</li>'+
     '<li>箱根、日光、河口湖／富士急這次無法完整玩，下次再去。</li></ul></div></section>'+
   '<div style="margin:14px 0 4px"><button type="button" class="btn ghost block" data-nav="days" data-scroll="day-d28">‹ 回到 1/28 行程</button></div>';
 }
