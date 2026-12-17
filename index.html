@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0f1a">
 <meta name="robots" content="noindex,nofollow">
 <title>1月東京＋石打丸山滑雪行</title>
-<meta name="claude:search" content="一家三口 11 天東京與新潟石打丸山親子滑雪行程，做成科幻任務日誌風格的單頁網頁。首頁有待決事項提醒與每日總覽，另有逐日行程、行前待辦與物品清單、租車與雪具、1/28 一日遊候選比較等分頁。每個項目可打勾，進度存在瀏覽器裡。深藍黑底帶紅青光暈與掃描線，霓虹黃為主色，紅、青點綴，切角面板。">
+<meta name="claude:search" content="一家三口 11 天東京與新潟石打丸山親子滑雪行程，做成科幻任務日誌風格的單頁網頁。首頁有待決事項提醒與每日總覽，另有逐日行程、行前待辦與物品清單、租車與雪具、1/28 熱海一日遊（已定）與其他候選等分頁。每個項目可打勾，進度存在瀏覽器裡。深藍黑底帶紅青光暈與掃描線，霓虹黃為主色，紅、青點綴，切角面板。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -218,6 +218,7 @@ details.fold .body{padding:4px 14px 14px;background:rgba(14,19,30,.9)}
 .day .stay{font-size:14px;color:var(--dim);margin:0 0 4px}
 .goto{font:inherit;cursor:pointer;width:100%;margin:8px 0 4px;text-align:left;min-height:48px;padding:10px 12px;background:rgba(255,45,85,.12);border:1px solid var(--red);color:var(--text);font-size:15px}
 .goto b{font-family:var(--font-mono);color:var(--red);font-weight:400;margin-right:8px}
+.goto.y{background:rgba(252,238,10,.08);border-color:var(--yellow)}.goto.y b{color:var(--yellow)}
 .jump{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
 .jump button{flex:none;scroll-snap-align:start;font:inherit;font-family:var(--font-mono);font-size:14px;min-height:44px;min-width:56px;padding:0 10px;background:var(--panel);color:var(--text);border:1px solid rgba(20,241,255,.35);cursor:pointer}
 .jump button.dec{border-color:var(--red);color:var(--red)}
@@ -277,8 +278,8 @@ footer p{margin:6px 0}
 
 <div class="wrap">
 <footer>
-  <p class="mono">SOURCE // NOTION 行程頁 2026-12-16</p>
-  <p>內容依 Notion 日本行頁面（12/10 精簡版、12/15 行前檢查、12/16 的 1/26 調整與 1/28 吉祥寺選項）整理。時間皆為日本時間 JST；班次以 2026 年時刻推估，出發前要對 2027 年時刻表。標「建議」的是還沒定案，⚠ 是待確認。</p>
+  <p class="mono">SOURCE // NOTION 行程頁 2026-12-17</p>
+  <p>內容依 Notion 日本行頁面（12/10 精簡版、12/15 行前檢查、12/16 的 1/26 調整、12/17 湯澤消夜與 1/28 定熱海）整理。時間皆為日本時間 JST；班次以 2026 年時刻推估，出發前要對 2027 年時刻表。標「建議」的是還沒定案，⚠ 是待確認。</p>
   <p>預約編號、付款金額和住址不放在這頁，請看 Notion。打勾與追蹤狀態只存在你這台裝置的瀏覽器，不會同步到其他人或其他裝置。</p>
 </footer>
 </div>
@@ -293,7 +294,7 @@ const DAYS = [
  st:[["ok","機票"],["no","Skyliner 未訂"]],
  items:[
   ["10:10","move","桃園 → 14:20 成田 T2","去程航班"],
-  ["15:40","move","Skyliner 空港第 2 ビル → 京成上野","約 45 分","車票約 12/21 開賣，未訂"],
+  ["15:40","move","Skyliner 成田機場第 2 航廈站（空港第2ビル）→ 京成上野","約 45 分","車票約 12/21 開賣，未訂"],
   ["16:45","move","上野飯店 A 入住","住宿稅現場付"],
   ["晚上","side","上野／阿美橫丁晚餐","現場挑 Google 4.2★ 以上、小孩能吃的店"],
   [null,"gig","順便問飯店：1/23–27 大行李能否寄放",""]
@@ -303,7 +304,7 @@ const DAYS = [
  items:[
   ["9:15","move","上野 → 新宿","9:15 前出門，JR 山手線約 25 分"],
   ["10:00","main","交屋手續","新宿附近；媽媽和小孩在附近咖啡店或百貨等。當天拿得到公寓鑰匙","確切地點待確認"],
-  ["12:00","side","午餐：かつくら 新宿高島屋店","14F，4.5★，有兒童菜單。備案：人形町今半（同 14F，4.2★，壽喜燒，較貴）"],
+  ["12:00","side","午餐：炸豬排 KATSUKURA（かつくら）新宿高島屋店","14F，4.5★，有兒童菜單。備案：人形町今半（同 14F，4.2★，壽喜燒，較貴）"],
   ["下午","side","逛新宿高島屋 Times Square","備案：namco TOKYO、伊勢丹新宿"],
   ["傍晚","move","回上野，整理行李","分成「上山包」和「留東京箱」"],
   [null,"gig","帶交屋文件、護照、印章或簽名用品",""],
@@ -314,12 +315,13 @@ const DAYS = [
  items:[
   ["上午","move","睡飽、飯店 A 退房，大行李寄放","寄放待問；備案 JR 上野站寄放處","退房時間待確認"],
   ["中午","move","上越新幹線 上野 → 越後湯澤","約 1.5 小時","未訂：12/16 事前受付、12/23 開賣"],
-  ["13:30","side","午餐：中野屋 湯沢本店","へぎそば，東口 1 分，4.3★。備案：ぽんしゅ館「爆弾おにぎり家」"],
+  ["13:30","side","午餐：中野屋 湯澤本店","片木蕎麥麵（へぎそば），東口 1 分，4.3★。備案：日本酒館（ぽんしゅ館）裡的「爆彈飯糰家（爆弾おにぎり家）」"],
   ["14:30","main","取車：Toyota 越後湯澤站前店","西口 1 分。媽媽登記第二駕駛，本人要在場並帶齊證件；問有沒有附鏈條、雪刷、刮冰器"],
   ["取車後","main","租全家雪具","小孩試穿雪鞋和安全帽，見「裝備」分頁"],
-  ["傍晚","side","原信 塩沢店採買","9:00–24:00；4 天早餐、火鍋料"],
+  ["傍晚","side","原信超市 鹽澤店採買","9:00–24:00；4 天早餐、火鍋料、消夜材料"],
   ["傍晚","move","進公寓，停車到管理室現場申請","週六管理室有開，應該有位"],
-  ["晚餐","side","公寓煮火鍋","備案：田畑屋（4.2★，有兒童菜單）"]
+  ["晚餐","side","公寓煮火鍋","備案：田畑屋（4.2★，有兒童菜單）"],
+  ["消夜","side","公寓自己煮消夜（1/23–26 每晚）","小火鍋：現成鍋湯包＋切好的蔬菜＋薄切肉片，最後加烏龍麵或白飯煮成雜炊。平底鍋煎肉：燒肉片、和牛或越後豬，加豆芽菜或高麗菜，開抽油煙機、開一點窗。冰箱備冷凍煎餃、炒飯、章魚燒；越光米煮一鍋捏飯糰，配明太子、鮭魚鬆或納豆。第一天在原信一次買齊"]
  ],fb:"有體力就去雪場看看；想買酒去鶴齡直售所（9:00–17:00）"},
 {id:"d24",no:"04",date:"1/24",dow:"日",iso:"2027-01-24",title:"岩原 教練課＋下午練習",stay:"石打丸山公寓",kind:"ski",
  st:[["ok","教練課"],["no","雪票未買"]],
@@ -328,20 +330,22 @@ const DAYS = [
   ["9:00","main","岩原單板教練課 9:00–12:00","小孩一對一（後刃落葉飄）；爸媽一對二（前後落葉飄）"],
   ["午餐","side","雪場午餐",""],
   ["下午","main","岩原緩坡練習，不換雪場","",null,true],
-  ["傍晚","side","溫泉：金城の里 或 湯らりあ","金城の里 10:00–21:00；湯らりあ 10:00–22:00"],
+  ["傍晚","side","溫泉：金城之里（金城の里）或 湯樂里亞（湯らりあ）","金城之里 10:00–21:00；湯樂里亞 10:00–22:00"],
   ["晚餐","side","公寓或田畑屋",""],
   [null,"gig","雪票：課程不含，自己買","岩原 大人 ¥5,500、小學生 ¥3,500","舊價目表，今季待對"],
-  [null,"gig","接近出發再問教練：集合點、雪況差時怎麼改期",""]
+  [null,"gig","接近出發再問教練：集合點、雪況差時怎麼改期",""],
+  ["消夜","side","公寓自己煮消夜","小火鍋、煎肉配豆芽高麗菜，或冰箱的冷凍食品、飯糰"]
  ],fb:"天氣差 → 只上課＋溫泉；風大纜車可能停"},
 {id:"d25",no:"05",date:"1/25",dow:"一",iso:"2027-01-25",title:"石打丸山",sug:true,stay:"石打丸山公寓",kind:"ski",
  st:[["no","雪票未買"]],
  items:[
-  ["10:00","move","公寓走路到ハツカ石口","約 4 分"],
-  ["全天","main","爸爸滑一整天","ハツカ石暖身 → 中央區寬斜面"],
-  ["半天","main","媽媽、小孩在ハツカ石家庭雪道玩","累了回公寓"],
+  ["10:00","move","公寓走路到二十日石入口（ハツカ石口）","約 4 分"],
+  ["全天","main","爸爸滑一整天","二十日石區暖身 → 中央區寬斜面"],
+  ["半天","main","媽媽、小孩在二十日石區的家庭雪道玩","累了回公寓"],
   ["午餐","side","雪場午餐",""],
-  ["傍晚","side","溫泉：湯らりあ","金城の里週一公休","8 歲男生不能進女湯：等爸爸一起進男湯，或用房間浴室"],
-  [null,"gig","前一天前買 WEB 雪票","爸爸 1 日券 WEB ¥7,900（窗口 ¥8,500）；小孩 WEB ¥4,000（窗口 ¥4,200）；媽媽看狀況買 4 小時券（窗口 ¥6,500）"]
+  ["傍晚","side","溫泉：湯樂里亞（湯らりあ）","金城之里週一公休","8 歲男生不能進女湯：等爸爸一起進男湯，或用房間浴室"],
+  [null,"gig","前一天前買 WEB 雪票","爸爸 1 日券 WEB ¥7,900（窗口 ¥8,500）；小孩 WEB ¥4,000（窗口 ¥4,200）；媽媽看狀況買 4 小時券（窗口 ¥6,500）"],
+  ["消夜","side","公寓自己煮消夜","小火鍋、煎肉配豆芽高麗菜，或冰箱的冷凍食品、飯糰"]
  ],fb:"天氣差或小孩累 → 半天＋溫泉"},
 {id:"d26",no:"06",date:"1/26",dow:"二",iso:"2027-01-26",title:"爸爸半天滑雪＋全家酒藏、溫泉",stay:"石打丸山公寓",kind:"ski",
  st:[["no","爸爸雪票未買"]],
@@ -349,30 +353,37 @@ const DAYS = [
   ["上午","main","爸爸走路去石打丸山滑 4 小時券","窗口 ¥6,500"],
   ["上午","side","媽媽、小孩睡飽，在公寓或溫泉休息","媽媽和小孩只滑 1/24、1/25 兩天，留體力給東京"],
   ["12:30","move","爸爸回公寓，全家出發",""],
-  ["13:00","main","八海山雪室（魚沼の里）","10:00–17:00，午餐在園區"],
-  ["下午","side","鶴齡（青木酒造）直售所","塩沢，9:00–17:00，週三休"],
+  ["13:00","main","八海山雪室（園區：魚沼之里，魚沼の里）","10:00–17:00，午餐在園區"],
+  ["下午","side","鶴齡（青木酒造）直售所","鹽澤，9:00–17:00，週三休"],
   ["傍晚","side","溫泉",""],
   ["晚餐","side","公寓或田畑屋",""],
-  [null,"gig","開車的人不喝；媽媽試飲或買回公寓",""]
+  [null,"gig","開車的人不喝；媽媽試飲或買回公寓",""],
+  ["消夜","side","公寓自己煮消夜（最後一晚）","小火鍋、煎肉配豆芽高麗菜，或冰箱的冷凍食品、飯糰；把冰箱剩的吃完"]
  ],fb:"爸爸不想滑 → 上午睡飽，約 11:00 直接去八海山雪室；下大雪 → 少開車，只去鶴齡＋溫泉"},
-{id:"d27",no:"07",date:"1/27",dow:"三",iso:"2027-01-27",title:"還車 → ぽんしゅ館 → 回上野",stay:"上野飯店 B",kind:"",
+{id:"d27",no:"07",date:"1/27",dow:"三",iso:"2027-01-27",title:"還車 → 日本酒館 → 回上野",stay:"上野飯店 B",kind:"",
  st:[["no","新幹線未訂"]],
  items:[
-  ["上午","move","睡飽、打掃公寓、倒垃圾","離開前照管理室的步驟做「水抜き」，把水管的水排掉，避免凍裂"],
-  ["12:00","move","開車到越後湯澤、加油","ENEOS 湯沢SS（神立，7:30–19:00）"],
+  ["上午","move","睡飽、打掃公寓、倒垃圾","離開前照管理室的步驟做「排水防凍（水抜き）」，把水管的水排掉，避免凍裂"],
+  ["12:00","move","開車到越後湯澤、加油","ENEOS 湯澤加油站（ENEOS 湯沢SS，神立，7:30–19:00）"],
   ["還雪具","move","還雪具","青達 18:00 前／SnowBuddies 17:30 前"],
   ["19:00 前","main","還車：Toyota 越後湯澤站前店","同店還，滿油"],
-  ["午餐","side","中野屋（1/23 沒吃的話）或 CoCoLo",""],
-  ["13:30","main","ぽんしゅ館","酒吧區未滿 20 歲與帶小孩不能進，爸媽輪流，另一人陪小孩（酒風呂小學生 ¥400）"],
+  ["午餐","side","中野屋（1/23 沒吃的話）或車站商場 CoCoLo",""],
+  ["13:30","main","日本酒館（ぽんしゅ館）","酒吧區未滿 20 歲與帶小孩不能進，爸媽輪流，另一人陪小孩（清酒浴池小學生 ¥400）"],
   [null,"gig","酒：每人免稅 1.5 公升，共 3 公升","放託運行李，用衣服或氣泡紙包好"],
   ["傍晚","move","新幹線 越後湯澤 → 上野","","未訂：12/20 事前受付、12/27 開賣"],
   ["晚上","move","上野飯店 B 入住，領回寄放行李","輕鬆吃"]
  ],fb:"這天不排景點，也不去 KidZania"},
-{id:"d28",no:"08",date:"1/28",dow:"四",iso:"2027-01-28",title:"郊區一日遊（待選）",stay:"上野飯店 B",kind:"dec",
- st:[["wait","目的地待選"],["no","門票未訂"]],
+{id:"d28",no:"08",date:"1/28",dow:"四",iso:"2027-01-28",title:"熱海一日遊（12/17 定）",stay:"上野飯店 B",kind:"",
+ st:[["ok","目的地已定"],["no","新幹線未訂"]],
  items:[
-  ["10:30","move","上野出發，晚上回上野",""],
-  [null,"gig","選定後再訂門票或車票",""]
+  ["10:45","move","上野出發 → JR 到東京站",""],
+  ["11:27","move","東京 → 12:10 熱海：新幹線 回聲號（こだま）","","未訂：12/28 10:00 開賣"],
+  ["午餐","side","Gotetsu 海鮮丼",""],
+  ["下午","main","起雲閣","大正到昭和初期的富豪別墅；大人 ¥610，週三休，1/28 有開"],
+  ["傍晚","side","車站附近溫泉","","營業時間待確認"],
+  ["晚餐","side","熱海站 LUSCA 內 Banban 食堂",""],
+  ["20:02","move","熱海 → 東京 → 上野","搭 20:02 或 20:35 的新幹線"],
+  [null,"gig","全家交通＋門票約 ¥23,700","不含餐費；MOA 美術館週四休，不排；車次是 2026 時刻表，出發前再查"]
  ],fb:"天氣差 → 江之島水族館或橫濱；太累 → 上野休息日"},
 {id:"d29",no:"09",date:"1/29",dow:"五",iso:"2027-01-29",title:"KidZania 晚場",stay:"上野飯店 B",kind:"",
  st:[["wait","未訂"]],
@@ -380,7 +391,7 @@ const DAYS = [
   ["上午","side","睡飽",""],
   ["中午","move","上野 → 豐洲","JR 轉有樂町線，約 45–60 分"],
   ["午餐","side","豐洲午餐","現場挑 4.2★ 以上"],
-  ["15:00","move","15:00 前到 KidZania","LaLaport 豐洲 North Port 3F；10:15 起可領整理券"],
+  ["15:00","move","15:00 前到 KidZania","LaLaport 豐洲 North Port 3F；10:15 起可領號碼牌（整理券）"],
   ["16:00","main","英文方案 16:00–20:00","連做 5 個職業體驗"],
   ["20:00","side","自由時間 20:00–21:00",""],
   ["晚餐","side","回上野吃宵夜","約 22:00；場邊沒找到 4.2★ 以上的店"],
@@ -390,7 +401,7 @@ const DAYS = [
 {id:"d30",no:"10",date:"1/30",dow:"六",iso:"2027-01-30",title:"PokéPark KANTO",stay:"上野飯店 B",kind:"",
  st:[["ok","已付"]],
  items:[
-  ["上午","move","上野出發，約 1 小時","JR 新宿 → 京王線 → 京王よみうりランド → Sky Shuttle"],
+  ["上午","move","上野出發，約 1 小時","JR 新宿 → 京王線 → 京王讀賣樂園站（京王よみうりランド）→ Sky Shuttle 纜車"],
   ["11:00","main","PokéPark KANTO 入場","帶護照正本"],
   ["午餐","side","園內午餐，下午園內玩",""],
   ["傍晚","side","回上野晚餐，或看讀賣樂園燈飾","","燈飾門票待確認"]
@@ -401,15 +412,15 @@ const DAYS = [
   ["上午","move","睡到退房，行李寄放飯店 B",""],
   ["11:00","side","上野：好吃的午餐＋一個室內景點","阿美橫丁、博物館，或松坂屋、丸井買伴手禮"],
   ["16:15","move","回飯店拿行李",""],
-  ["16:45","move","16:45 前搭 Skyliner 京成上野 → 空港第 2 ビル","約 18:00 到 T2","車票約 12/31 開賣，未訂"],
-  [null,"gig","先辦免稅的海關確認，再報到託運","2026/11/1 起改為出境後退稅；用免稅端末或 Visit Japan Web。免稅品多就提早一班 Skyliner"],
+  ["16:45","move","16:45 前搭 Skyliner 京成上野 → 成田機場第 2 航廈站（空港第2ビル）","約 18:00 到 T2","車票約 12/31 開賣，未訂"],
+  [null,"gig","先辦免稅的海關確認，再報到託運","2026/11/1 起改為出境後退稅；用機場的免稅自助機或 Visit Japan Web。免稅品多就提早一班 Skyliner"],
   ["20:10","move","成田 → 23:20 桃園","回程航班"]
- ],fb:"Skyliner 晚一班還來得及，不搭較慢的イブニングライナー"}
+ ],fb:"Skyliner 晚一班還來得及，不搭較慢的晚間列車 Evening Liner"}
 ];
 
 const TODOS = [
- {id:"todo0",due:"2026-12-16",h:"えきねっと事前受付：1/23 上野 → 越後湯澤",d:"14:00 JST（台北 13:00）",u:"https://www.eki-net.com/top/jrticket/guide/jizen/index.html"},
- {id:"todo1",due:"2026-12-20",h:"えきねっと事前受付：1/27 越後湯澤 → 上野",d:"14:00 JST（台北 13:00）",u:"https://www.eki-net.com/top/jrticket/guide/jizen/index.html"},
+ {id:"todo0",due:"2026-12-16",h:"JR 東日本訂票網（えきねっと）事前預約：1/23 上野 → 越後湯澤",d:"14:00 JST（台北 13:00）",u:"https://www.eki-net.com/top/jrticket/guide/jizen/index.html"},
+ {id:"todo1",due:"2026-12-20",h:"JR 東日本訂票網（えきねっと）事前預約：1/27 越後湯澤 → 上野",d:"14:00 JST（台北 13:00）",u:"https://www.eki-net.com/top/jrticket/guide/jizen/index.html"},
  {id:"todo8",due:"2026-12-20",h:"書面問上野飯店能否寄放大行李 1/23–1/27",d:"本週內；不行就用 ecbo",u:"https://help.ecbo.io/en/articles/2418799-how-far-can-i-book-a-reservation-in-advance"},
  {id:"todo2",due:"2026-12-21",h:"Skyliner 1/21 開賣",d:"約這天，乘車日前 1 個月",u:"https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/skyliner/ticket.php"},
  {id:"todo3",due:"2026-12-23",h:"1/23 新幹線正式開賣",d:"10:00"},
@@ -420,10 +431,10 @@ const TODOS = [
  {id:"todo9",due:"2027-01-14",h:"eSIM ×2、Visit Japan Web ×3",d:"1/14 前"},
  {id:"todo10",due:"2027-01-15",h:"看雪況",d:"兩個雪場 12/15 都還沒開",u:"https://iwa-ppara.com/"},
  {id:"todo11",due:"2027-01-16",h:"租車免費取消的最後一天",d:"1/16 前取消免費，是最後的免費調整點"},
- {id:"todo12",due:"2027-01-22",h:"預約岩原「いわっパ」停車（¥2,000）",d:"1/23 前越早越好；1/23 取車後把姓名和車牌通知岩原",u:"https://iwa-ppara.com/topics/iwappa/"},
+ {id:"todo12",due:"2027-01-22",h:"預約岩原停車場（いわっパ，¥2,000）",d:"1/23 前越早越好；1/23 取車後把姓名和車牌通知岩原",u:"https://iwa-ppara.com/topics/iwappa/"},
  {id:"todo13",due:null,h:"接近出發再問教練",d:"1/24 集合點、雪況差時怎麼改期"},
  {id:"todo14",due:null,h:"每個滑雪日的前一天前買 WEB 雪票",d:"石打丸山 WEB 票要使用日前一天前買",u:"https://ishiuchi.or.jp/winter/price/"},
- {id:"todo15",due:null,h:"若 1/28 還考慮吉卜力：現在就看 1/28 還有沒有票",d:"1 月票 12/10 已開賣",u:"https://l-tike.com/ghibli/calendar/"}
+ {id:"todo16",due:"2026-12-28",h:"1/28 東京↔熱海新幹線開賣",d:"10:00 JST（台北 9:00），乘車日前 1 個月，えきねっと"}
 ];
 
 const DECIDED = [
@@ -431,15 +442,16 @@ const DECIDED = [
  "媽媽在 1/23 取車時登記為第二駕駛，本人要在場並帶齊證件（證件已備齊）",
  "開車分工：媽媽只開白天、短程、平坦的路；夜間、大雪、山路由爸爸開",
  "1/24 上午全家半天教練課，1/25 不另外報兒童班",
- "旅平險由爸爸確認（12/26），要涵蓋滑雪意外、個人責任險、救援"
+ "旅平險由爸爸確認（12/26），要涵蓋滑雪意外、個人責任險、救援",
+ "1/28 一日遊去熱海（12/17 定）"
 ];
 
 const RISKS = [
- ["雪況與延後開幕","石打原訂 12/18 開業因雪不夠延期，岩原 12/15 也還沒開。雪少時ハツカ石口下段可能不開，走路 4 分的優勢會不見。"],
+ ["雪況與延後開幕","石打原訂 12/18 開業因雪不夠延期，岩原 12/15 也還沒開。雪少時二十日石入口（ハツカ石口）下段可能不開，走路 4 分的優勢會不見。"],
  ["1/23 管理室與停車","週六管理室有開，停車到現場申請、應該有位，1/22 當天拿得到鑰匙。取車、租雪具後順路去原信採買，再進公寓辦停車。"],
- ["水抜き","寒冷地區冬天空屋離開前要把水管的水排掉，避免凍裂漏水；1/27 離開前照管理室的步驟做。"],
+ ["排水防凍（水抜き）","寒冷地區冬天空屋離開前要把水管的水排掉，避免凍裂漏水；1/27 離開前照管理室的步驟做。"],
  ["8 歲男生不能進女湯","新潟原則禁止男女混浴。1/25 媽媽和小孩先回公寓時，小孩等爸爸回來一起進男湯，或用房間浴室；溫泉設施也一樣。"],
- ["免稅改制","2026/11/1 起改為出境後退稅。1/31 在成田先辦海關確認（免稅端末或 Visit Japan Web），再報到託運。"],
+ ["免稅改制","2026/11/1 起改為出境後退稅。1/31 在成田先辦海關確認（機場免稅自助機或 Visit Japan Web），再報到託運。"],
  ["鏈條管制","大雪時部分路段連雪胎也要裝鏈條。取車時問有沒有附鏈條、雪刷、刮冰器。"]
 ];
 
@@ -449,15 +461,14 @@ const CONFIRM = [
  ["c2","1/23–1/27 大行李寄放"],
  ["c3","飯店 A 退房時間、飯店 B 入住時間"],
  ["c4","雪具：青達是東口店還是西口店"],
- ["c5","租的雪具能不能帶去別的雪場"],
- ["c6","1/28 選哪個"]
+ ["c5","租的雪具能不能帶去別的雪場"]
 ];
-const CONFIRMED = ["1/22 交屋當天拿得到公寓鑰匙","公寓停車：到現場管理室申請，應該有位；週六管理室有開","教練課時段：1/24 9:00–12:00"];
+const CONFIRMED = ["1/22 交屋當天拿得到公寓鑰匙","公寓停車：到現場管理室申請，應該有位；週六管理室有開","教練課時段：1/24 9:00–12:00","1/28 一日遊：熱海（12/17 定）"];
 
 const BOOK = [
  ["機票（去回）",1],["飯店 A 1/21–23",1],["石打丸山公寓 1/23–27",1],["飯店 B 1/27–31（不可退款，勿改或取消）",1],
  ["租車 1/23–27",1],["教練課 1/24",1],["PokéPark 1/30",1],["駕照日文譯本",1],
- ["雪具",0],["雪票 1/24 岩原、1/25 石打丸山、1/26 爸爸石打 4 小時",0],["1/28 門票",0],["KidZania 1/29",0],
+ ["雪具",0],["雪票 1/24 岩原、1/25 石打丸山、1/26 爸爸石打 4 小時",0],["1/28 新幹線 東京↔熱海",0],["KidZania 1/29",0],
  ["新幹線 1/23、1/27",0],["Skyliner 1/21、1/31",0],["旅平險、eSIM、Visit Japan Web",0]
 ];
 
@@ -483,41 +494,48 @@ const PACK = [
 
 /* 1/28 candidates: keys kept from the old page so a saved TRACK carries over */
 const CANDS = [
- {key:"atami",code:"A",name:"熱海",rec:true,cost:"約 ¥23,700",ret:"20:02 或 20:35 回程",
+ {key:"atami",code:"A",name:"熱海",rec:true,chosen:true,cost:"約 ¥23,700",ret:"20:02 或 20:35 回程",
   hl:"新幹線短程，起雲閣、溫泉、海鮮丼。",
-  steps:["東京 11:27 こだま → 12:10 熱海","午餐 Gotetsu 海鮮丼","起雲閣","車站附近溫泉（營業時間待確認）","晚餐 LUSCA 內 Banban 食堂","20:02 或 20:35 回程"],
+  doing:["<b>邊走邊吃：</b>到站先逛車站前的平和通商店街，溫泉饅頭、蜂蜜霜淇淋、現炸魚漿天婦羅，小孩最有感。","<b>起雲閣：</b>大正到昭和初期的富豪別墅，看和館的波浪老玻璃、洋館的彩繪玻璃和磁磚浴室，坐在茶室看庭園喝熱海紅茶（大人 ¥610，週三休，1/28 有開）。","<b>泡湯收尾：</b>傍晚泡車站附近的溫泉暖身，晚餐在車站商場吃完搭新幹線回去。","<b>節奏：</b>慢步調的海邊溫泉小鎮，大人看建築、泡湯；小孩主要是吃得開心，看老房子可能會無聊。"],
+  steps:["東京 11:27 回聲號（こだま）→ 12:10 熱海","午餐 Gotetsu 海鮮丼","起雲閣","車站附近溫泉（營業時間待確認）","晚餐 LUSCA 內 Banban 食堂","20:02 或 20:35 回程"],
   note:"MOA 美術館週四休，1/28 去就不排。"},
  {key:"karuizawa",code:"B",name:"輕井澤（體驗版）",rec:true,cost:"約 ¥28,600",ret:"19:40 或 20:13 回程",
   hl:"王子購物廣場加醬汁豬排丼。",
-  steps:["あさま 11:10 → 12:15（或はくたか 10:39 → 11:36）","王子購物廣場","明治亭 醬汁豬排丼","19:40 或 20:13 回程"],
+  doing:["<b>逛 Outlet：</b>主要就是逛王子購物廣場，車站走路就到，是大型的戶外度假型購物中心。","<b>吃名物：</b>午餐吃明治亭的醬汁豬排丼。","<b>小孩玩雪：</b>旁邊的輕井澤王子大飯店滑雪場，站前走約 10 分，有付費的兒童玩雪區「雪人公園」（含雪橇）；今季開放和價格待確認。","<b>節奏：</b>其實是逛街日，和「購物排其他天」的原則有點衝突；交通費是 7 個裡最貴的。"],
+  steps:["淺間號（あさま）11:10 → 12:15（或白鷹號（はくたか）10:39 → 11:36）","王子購物廣場","明治亭 醬汁豬排丼","19:40 或 20:13 回程"],
   note:"2027 營業時間未公布。"},
- {key:"chichibu",code:"C",name:"秩父 芦ヶ久保冰柱",rec:true,cost:"約 ¥11,000",ret:"約 22:10 回上野",
+ {key:"chichibu",code:"C",name:"秩父 蘆之久保冰柱",rec:true,cost:"約 ¥11,000",ret:"約 22:10 回上野",
   hl:"冰柱 1/8–2/23，週四點燈到 20:00。",
-  steps:["約 10:15 離開飯店","池袋 11:30 Laview → 12:47 西武秩父","午餐 祭の湯","約 14:30 搭普通車兩站到芦ヶ久保看冰柱","看點燈（到 20:00）","約 22:10 回上野"],
+  doing:["<b>祭之湯：</b>西武秩父站旁的溫泉設施，室內加露天浴池，美食區有 7 家秩父在地小吃，吃完可以泡湯（平日大人 ¥1,100、小孩 ¥700）。","<b>看冰柱：</b>搭兩站到蘆之久保，從車站走約 10 分鐘有起伏的坡道，看山坡上人工結成的大片冰柱，約寬 200 公尺、高 30 公尺，西武電車就從旁邊開過。","<b>點燈：</b>天黑後約 17:00–20:00 冰柱打上彩色燈光；去年只有週末假日要預約，週四不用，今年要再看官網。","<b>節奏：</b>戶外走路加站著看，日陰處很冷，手套帽子一定要帶；回到上野約 22:10，是 7 個裡最晚的。"],
+  steps:["約 10:15 離開飯店","池袋 11:30 Laview → 12:47 西武秩父","午餐 祭之湯（祭の湯）","約 14:30 搭普通車兩站到蘆之久保（芦ヶ久保）看冰柱","看點燈（到 20:00）","約 22:10 回上野"],
   note:"地面很滑，一定要穿防滑鞋，當天早上看官網確認。泡溫泉另加約 ¥2,900。"},
  {key:"enoshima",code:"D",name:"江之島",cost:"約 ¥14,200",ret:"約 21:15–22:00 回上野",
-  hl:"水族館加「湘南の宝石」點燈。",
-  steps:["新江之島水族館（10:00–17:00，最後入館 16:00）","午餐 GARB Enoshima","「湘南の宝石」點燈 17:30–20:00","約 21:15–22:00 回上野"],
+  hl:"水族館加「湘南寶石」點燈。",
+  doing:["<b>水族館：</b>新江之島水族館看相模灣魚群水槽和潛水員在水槽裡跟魚互動的表演、會發光的水母區（球形的水母星球），戶外有海豚和海獅表演，背景是江之島海景。","<b>小提醒：</b>摸海龜只有週末假日，1/28 週四沒有；當天蓋章可以再入館。","<b>上島看燈：</b>傍晚走橋到江之島，沿參道一路上坡到山繆柯金苑，看以江之島燈塔「海蠟燭」為中心的「湘南寶石」點燈（大人 ¥500、小孩 ¥250）。","<b>節奏：</b>白天室內、晚上戶外，走路和爬坡偏多；回到上野約 21:15–22:00。"],
+  steps:["新江之島水族館（10:00–17:00，最後入館 16:00）","午餐 GARB Enoshima","「湘南寶石（湘南の宝石）」點燈 17:30–20:00","約 21:15–22:00 回上野"],
   note:"Island Spa 浴場整修中。"},
  {key:"kawagoe",code:"E",name:"川越",cost:"約 ¥3,500–4,500",ret:"約 21:00 回上野",
   hl:"小江戶老街加鰻魚飯。",
-  steps:["池袋搭東武東上線，約 11:30 到","午餐 いちのや 鰻魚（約 4.1★，小心魚刺）","時の鐘、藏造老街、菓子屋橫丁","約 21:00 回上野"],
-  note:"いちのや約 4.1★，低於 4.2★ 的標準。下雨改去川越城本丸御殿或川越祭り会館。"},
+  doing:["<b>老街散步：</b>藏造老街兩旁是黑色土牆的江戶風老店，地標是木造鐘樓「時之鐘」，邊走邊吃。","<b>零食巷：</b>菓子屋橫丁是一條賣懷舊糖果、傳統零食的小巷，小孩最開心。","<b>釣鯛魚籤：</b>有時間搭公車約 10 分到川越冰川神社，用小釣竿「釣」鯛魚造型的籤，鯛魚可以帶回家當紀念；還有 3 萬多片繪馬排成的繪馬隧道。","<b>節奏：</b>電車最便宜，整天輕鬆散步吃東西；以戶外老街為主，下雨就改室內。"],
+  steps:["池袋搭東武東上線，約 11:30 到","午餐 鰻魚飯一之屋（いちのや，約 4.1★，小心魚刺）","時之鐘、藏造老街、菓子屋橫丁","約 21:00 回上野"],
+  note:"一之屋約 4.1★，低於 4.2★ 的標準。下雨改去川越城本丸御殿或川越祭典會館。"},
  {key:"yokohama",code:"F",name:"橫濱",cost:"約 ¥5,600",ret:"約 21:15 回上野",
   hl:"合味道紀念館、港邊加中華街。",
+  doing:["<b>做自己的杯麵：</b>合味道紀念館（大人 ¥500、高中以下免費）裡，在杯子上畫圖、選湯頭和配料，做一杯專屬杯麵（每杯 ¥500，約 45 分；現場領號碼牌，或前一天線上買含體驗的入館券）。","<b>杯麵公園：</b>3 歲到小學生玩的體能遊樂區，假裝自己是麵條，一路走完製麵過程（每次 30 分 ¥500）；館內也有世界各國麵食的半份小吃區。","<b>紅磚倉庫溜冰：</b>冬天廣場有戶外溜冰場，開到 2/14，平日 13:00–19:00，含租鞋大人 ¥1,700、小孩 ¥1,200，只在旁邊看 ¥300。","<b>節奏：</b>室內動手做加港邊散步，晚上中華街吃飯；下雨也玩得成。"],
   steps:["約 11:30 到櫻木町","13:00–16:30 合味道紀念館（週二休，1/28 有開）","紅磚倉庫／港未來","18:00 中華街晚餐（要先訂位，點不辣的菜）","約 21:15 回上野"],
   note:"Cosmo World 摩天輪週四常休。"},
  {key:"kichijoji",code:"G",name:"吉祥寺＋井之頭公園",cost:"約 ¥5,400（沒票約 ¥3,000）",ret:"約 17:30 回上野",
   hl:"離上野最近，半天輕鬆走：公園、小動物園，搶得到票再加吉卜力美術館。",
-  steps:["約 10:30 上野 → JR 中央線 → 吉祥寺，約 35 分","井之頭恩賜公園散步","井之頭自然文化園（9:30–17:00，最後入園 16:00；小學生免費）","午餐：吉祥寺站周邊，現場挑 4.2★ 以上","吉卜力美術館（有票才排；日時指定，10:00–16:00 每整點一場，從公園走約 15 分）","約 17:30 回上野"],
-  note:"吉卜力週二休，1/28 有開；1 月票 12/10 已開賣，現在就要上ローチケ看 1/28 還有沒有票。沒票就只排公園＋文化園。文化園週一休。"}
+  doing:["<b>公園散步：</b>在井之頭恩賜公園繞著池塘走，吉祥寺站走過去約 10 分。","<b>小動物園：</b>井之頭自然文化園分動物園和水生物園：走進「松鼠小徑」看日本松鼠在身邊跑，每天兩個時段可以摸天竺鼠（10:00–11:30、13:30–15:00），還有猴山和可以摸魚的水槽。","<b>吉卜力（有票才去）：</b>地下小戲院「土星座」播吉卜力原創短片，2 樓有只限小學生以下上去玩的軟綿綿貓公車，屋頂花園站著約 5 公尺高的機器人兵。","<b>節奏：</b>最輕鬆、離上野最近，傍晚就回飯店；沒搶到吉卜力票會比較平淡。"],
+  steps:["約 10:30 上野 → JR 中央線 → 吉祥寺，約 35 分","井之頭恩賜公園散步","井之頭自然文化園（9:30–17:00，最後入園 16:00；小學生免費）","午餐：吉祥寺站周邊，現場挑 4.2★ 以上","吉卜力美術館（有票才排；指定日期和時段，10:00–16:00 每整點一場，從公園走約 15 分）","約 17:30 回上野"],
+  note:"這次沒選，留給下次。吉卜力週二休、要指定日期時段買票；文化園週一休。"}
 ];
 
 /* ---------------- state ---------------- */
 const KEY = "trip0128.journal.v1";
 let state = {checked:{}, tracked:null};
 try{ const raw = localStorage.getItem(KEY); if(raw){ const s = JSON.parse(raw); state = {checked:s.checked||{}, tracked:s.tracked||null}; } }catch(e){}
-if(state.tracked && !CANDS.some(c=>c.key===state.tracked)) state.tracked = null;
+state.tracked = null; /* 1/28 已定熱海，不再追蹤候選 */
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 const openFolds = new Set();
 
@@ -563,7 +581,6 @@ function navHTML(cur){
   return VIEWS.map(v=>{
     const on=cur===v[0];
     let dot='';
-    if(v[0]==="day28") dot = '<span class="dot'+(state.tracked?' y':'')+'" aria-hidden="true"></span>';
     if(v[0]==="todo"){ const n=nextDue(); if(n && daysTo(n.due)<=2) dot='<span class="dot" aria-hidden="true"></span>'; }
     return '<button type="button" class="nav-i'+(on?' on':'')+'" data-nav="'+v[0]+'"'+(on?' aria-current="page"':'')+'><span class="nc">'+v[1]+'</span><span class="nn">'+v[2]+'</span>'+dot+'</button>';
   }).join("");
@@ -572,7 +589,7 @@ function renderChrome(cur){ const h=navHTML(cur); $("#navTop").innerHTML=h; $("#
 function renderStatus(){
   const n = daysTo(TRIP_START);
   let s = n>0 ? 'D-'+n : n===0 ? 'DAY 01' : 'ON MISSION';
-  s += '<span class="sep">|</span>' + (state.tracked ? '<span class="tr">▶ '+candName(state.tracked)+'</span>' : '<span class="al">1/28 待選</span>');
+  s += '<span class="sep">|</span>' + '<span class="tr">1/28 熱海</span>';
   $("#status").innerHTML = s;
 }
 
@@ -585,9 +602,7 @@ function renderOverview(){
   const nd = nextDue();
   const openC = CONFIRM.filter(c=>!state.checked[c[0]]).length;
   const tr = state.tracked;
-  const a28 = tr
-    ? alertBtn("top y","DECISION // 追蹤中","1/28 一日遊：正在考慮「"+candName(tr)+"」","還沒定案；點進去比較 7 個候選，選定後再訂票","day28")
-    : alertBtn("top","DECISION // 待你決定","1/28 一日遊還沒選","7 個候選：熱海、輕井澤、秩父冰柱、江之島、川越、橫濱、吉祥寺。點進去比較","day28");
+  const a28 = alertBtn("y","LOCKED // 已定案","1/28 一日遊：熱海","東京 11:27 回聲號去、晚上回；新幹線 12/28 10:00 開賣","days","day-d28");
   const alerts = [a28];
   if(nd) alerts.push(alertBtn("y","DEADLINE // 下一個期限",nd.h,dueBadge(nd.due)+' '+nd.d,"todo"));
   alerts.push(alertBtn("","DECISION","1/29 KidZania 晚場還沒訂","全家 ¥12,600；前一天 23:55 前可免費取消","days","day-d29"));
@@ -598,7 +613,7 @@ function renderOverview(){
   const rows = DAYS.map(d=>{
     const p = dayProg(d);
     const sts = d.st.map(s=>'<span class="'+s[0]+'">'+(s[0]==="ok"?"✓ ":s[0]==="no"?"○ ":"! ")+s[1]+'</span>').join("");
-    return '<li><button type="button" class="drow'+(d.kind==="dec"?' dec':d.kind==="ski"?' ski':'')+'" data-nav="'+(d.id==="d28"?"day28":"days")+'" data-scroll="day-'+d.id+'">'+
+    return '<li><button type="button" class="drow'+(d.kind==="dec"?' dec':d.kind==="ski"?' ski':'')+'" data-nav="days" data-scroll="day-'+d.id+'">'+
       '<span class="dd">'+d.date+'<small>'+d.dow+' · DAY '+d.no+'</small></span>'+
       '<span class="dt">'+d.title+(d.sug?' <span class="sug">建議</span>':'')+'</span>'+
       '<span class="ds">'+d.stay+' · '+p.done+'/'+p.total+'</span>'+
@@ -627,7 +642,7 @@ function renderDays(){
   const days = DAYS.map(d=>{
     const p = dayProg(d);
     const tl = d.items.map((x,i)=>ckRow(d.id+"-"+i, x[1], x[0], TAGS[x[1]], x[2], x[3], x[4], x[5]?'<span class="sug">建議</span>':'')).join("");
-    const go = d.id==="d28" ? '<button type="button" class="goto" data-nav="day28"><b>! DECISION</b>目的地還沒選，進去比較 7 個候選'+(state.tracked?'（追蹤中：'+candName(state.tracked)+'）':'')+' ›</button>' : '';
+    const go = d.id==="d28" ? '<button type="button" class="goto y" data-nav="day28"><b>LOCKED</b>已定熱海；當初的 7 個候選留在 1/28 分頁 ›</button>' : '';
     return '<section class="section cut day'+(d.kind==="dec"?' red dec':'')+'" id="day-'+d.id+'"><div class="in">'+
       '<div class="day-h"><span class="day-no">'+d.no+'</span><span class="day-d">'+d.date+'（'+d.dow+'）· '+d.stay+'</span><h2 class="day-t">'+d.title+(d.sug?' <span class="sug">建議</span>':'')+'</h2></div>'+
       go+
@@ -654,7 +669,7 @@ function renderTodo(){
     '<section class="section"><h2 class="label red">DEADLINES <span class="zh">有日期的待辦</span></h2><div class="cut red"><div class="in"><div>'+todo+'</div></div></div></section>'+
     '<section class="section" id="sec-confirm"><h2 class="label yellow">TO VERIFY <span class="zh">待確認</span></h2><div class="cut yellow"><div class="in"><div>'+conf+'</div>'+
       '<h3 class="label" style="margin-top:14px">CONFIRMED <span class="zh">已確認</span></h3><ul class="plain done">'+CONFIRMED.map(x=>'<li>'+x+'</li>').join("")+'</ul></div></div></section>'+
-    fold("risk","red","THREAT INTEL","主要風險",RISKS.length+" 項：雪況、停車、水抜き、溫泉、免稅、鏈條",risks)+
+    fold("risk","red","THREAT INTEL","主要風險",RISKS.length+" 項：雪況、停車、排水防凍、溫泉、免稅、鏈條",risks)+
     fold("decided","","LOCKED","已經定案的事",DECIDED.length+" 項",'<ul class="plain done">'+DECIDED.map(x=>'<li>'+x+'</li>').join("")+'</ul>')+
     fold("book","","BOOKINGS","預約狀態",BOOK.filter(b=>b[1]).length+" 項已訂、"+BOOK.filter(b=>!b[1]).length+" 項未訂",book)+
     fold("pack","yellow","LOADOUT","物品清單",PACK.length+' 項 · 已準備 <span data-count="pack">'+packDone+'</span>','<div>'+pack+'</div>')+
@@ -689,25 +704,26 @@ function renderDay28(){
   const cards = CANDS.map(c=>{
     const on = tr===c.key;
     const steps = c.steps.map((s,i)=>ckRow(c.key+"-n"+i,"main",null,"OBJ",s,"")).join("");
-    return '<article class="cut cand'+(on?' is-tracked':'')+'" id="cand-'+c.key+'"><div class="in">'+
-      '<div class="c-head"><div><div class="c-code">OPTION '+c.code+(c.rec?' <span class="pick">推薦之一</span>':'')+(on?' <span class="tr">// TRACKING</span>':'')+'</div><h2>'+c.name+'</h2></div>'+trackBtn(c)+'</div>'+
+    return '<article class="cut cand'+(c.chosen?' is-tracked':'')+'" id="cand-'+c.key+'"><div class="in">'+
+      '<div class="c-head"><div><div class="c-code">OPTION '+c.code+(c.chosen?' <span class="pick">✓ 已定</span>':c.rec?' <span class="pick">推薦之一</span>':'')+(on?' <span class="tr">// TRACKING</span>':'')+'</div><h2>'+c.name+'</h2></div>'+'</div>'+
       '<p class="hl">'+c.hl+'</p>'+
+      (c.doing?'<h3 class="label cyan" style="margin:4px 0 0">ON SITE <span class="zh">主要在做什麼</span></h3><ul class="plain">'+c.doing.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
       '<dl class="kv"><div><dt>全家交通＋門票</dt><dd>'+c.cost+'</dd></div><div><dt>回程</dt><dd>'+c.ret+'</dd></div></dl>'+
-      fold("c-"+c.key,on?"yellow":"","ROUTE","當天路線",c.steps.length+" 站",'<div>'+steps+'</div>')+
+      fold("c-"+c.key,c.chosen?"yellow":"","ROUTE","當天路線",c.steps.length+" 站",'<div>'+steps+'</div>')+
       '<p class="note">'+c.note+'</p>'+
     '</div></article>';
   }).join("");
-  return '<section class="section cut red" style="margin-top:14px"><div class="in">'+
-      '<div class="eyebrow"><span>DECISION PENDING // 2027.01.28 THU</span>'+(tr?'<span>// TRACKING '+candName(tr)+'</span>':'')+'</div>'+
-      '<h1>1/28 郊區一日遊：選一個</h1>'+
-      '<p class="note" style="color:var(--text)">約 10:30 從上野出發，晚上回上野。原則：媽媽也會喜歡的體驗；購物排其他天；不去富士山、河口湖、御殿場。熱海、輕井澤、秩父是 Notion 上標的推薦。</p>'+
-      '<div class="chips" style="margin-top:12px"><span class="chip">7 個候選</span><span class="chip yellow">TRACK = 正在考慮</span><span class="chip red">門票未訂</span></div>'+
+  return '<section class="section cut yellow" style="margin-top:14px"><div class="in">'+
+      '<div class="eyebrow"><span>DECISION LOCKED // 2027.01.28 THU</span><span>// 熱海</span></div>'+
+      '<h1>1/28 一日遊：熱海（12/17 定）</h1>'+
+      '<p class="note" style="color:var(--text)">東京 11:27 回聲號（こだま）去，晚上 20:02 或 20:35 回。下面是當初比較的 7 個候選，熱海排第一；其他 6 個留作參考或下次再去。</p>'+
+      '<div class="chips" style="margin-top:12px"><span class="chip yellow">已定：熱海</span><span class="chip red">新幹線未訂・12/28 10:00 開賣</span><span class="chip dim">其他 6 個留作參考</span></div>'+
       '<p class="note">價格是全家交通＋門票估算，不含餐費；車次依 2026 時刻表，出發前要再查。</p>'+
   '</div></section>'+
-  '<section class="section"><h2 class="label red">OPTIONS <span class="zh">候選目的地</span></h2><div class="cands">'+cards+'</div></section>'+
+  '<section class="section"><h2 class="label">OPTIONS <span class="zh">當初的候選目的地</span></h2><div class="cands">'+cards+'</div></section>'+
   '<section class="section cut dim"><div class="in"><h2 class="label">FALLBACK <span class="zh">備案與附註</span></h2><ul class="plain">'+
     '<li><b>天氣差：</b>江之島水族館或橫濱，室內多。</li><li><b>太累：</b>上野休息日。</li>'+
-    '<li><b>吉卜力：</b>放在選項 G 吉祥寺裡；1 月票 12/10 已開賣，現在就看 1/28 還有沒有票（<a href="https://l-tike.com/ghibli/calendar/" target="_blank" rel="noopener">ローチケ</a>）。</li>'+
+    '<li><b>吉卜力：</b>這次不去，吉祥寺留給下次。</li>'+
     '<li>箱根、日光、河口湖／富士急這次無法完整玩，下次再去。</li></ul></div></section>'+
   '<div style="margin:14px 0 4px"><button type="button" class="btn ghost block" data-nav="days" data-scroll="day-d28">‹ 回到 1/28 行程</button></div>';
 }
@@ -726,7 +742,7 @@ function render(view){
   renderChrome(view);
   const f = {overview:renderOverview, days:renderDays, todo:renderTodo, gear:renderGear, day28:renderDay28}[view];
   $("#view").innerHTML = f();
-  document.title = (view==="day28" ? "1/28 決策｜" : "") + "1月東京＋石打丸山滑雪行";
+  document.title = (view==="day28" ? "1/28 熱海｜" : "") + "1月東京＋石打丸山滑雪行";
 }
 function scrollToId(id){
   const el = id && document.getElementById(id);
